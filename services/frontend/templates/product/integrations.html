@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}Integrations - MicroStack{% endblock %}
+
+{% block content %}
+<section class="product-hero">
+    <div class="container text-center">
+        <span class="badge bg-primary mb-3">INTEGRATIONS</span>
+        <h1 class="display-4 fw-bold">Connect with your favourite tools</h1>
+        <p class="lead mt-3">Seamlessly integrate MicroStack with the tools you already use. Send feedback directly to your project management, communication, and CMS platforms.</p>
+        <div class="mt-4">
+            <a href="/trial" class="btn btn-primary btn-lg">
+                <i class="fas fa-rocket me-2"></i>Start Free Trial
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="integrations-grid py-5">
+    <div class="container">
+        <!-- Most Popular -->
+        <div class="mb-5">
+            <h3 class="section-subtitle mb-4"><i class="fas fa-star text-warning me-2"></i>Most Popular</h3>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="integration-card">
+                        <i class="fab fa-jira fa-3x text-primary"></i>
+                        <h4>Jira</h4>
+                        <p>Create issues automatically from feedback</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="integration-card">
+                        <i class="fab fa-slack fa-3x text-danger"></i>
+                        <h4>Slack</h4>
+                        <p>Get notifications in your Slack channels</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="integration-card">
+                        <i class="fab fa-trello fa-3x text-info"></i>
+                        <h4>Trello</h4>
+                        <p>Turn feedback into Trello cards instantly</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Email & Ticketing -->
+        <div class="mb-5">
+            <h3 class="section-subtitle mb-4"><i class="fas fa-envelope me-2"></i>Email & Ticketing</h3>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fas fa-ticket-alt fa-2x"></i>
+                        <p>Zendesk</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fas fa-envelope fa-2x"></i>
+                        <p>Email</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fas fa-life-ring fa-2x"></i>
+                        <p>Help Scout</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fas fa-headset fa-2x"></i>
+                        <p>Intercom</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Management -->
+        <div class="mb-5">
+            <h3 class="section-subtitle mb-4"><i class="fas fa-tasks me-2"></i>Project Management</h3>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fas fa-mountain fa-2x"></i>
+                        <p>Basecamp</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                        <p>Asana</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fab fa-github fa-2x"></i>
+                        <p>GitHub</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fab fa-gitlab fa-2x"></i>
+                        <p>GitLab</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fab fa-bitbucket fa-2x"></i>
+                        <p>Bitbucket</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fas fa-project-diagram fa-2x"></i>
+                        <p>Redmine</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CMS & Learning -->
+        <div class="mb-5">
+            <h3 class="section-subtitle mb-4"><i class="fas fa-graduation-cap me-2"></i>CMS & Learning Platforms</h3>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fab fa-wordpress fa-2x"></i>
+                        <p>WordPress</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fas fa-plug fa-2x"></i>
+                        <p>Webhooks</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fab fa-shopify fa-2x"></i>
+                        <p>Shopify</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fas fa-window-restore fa-2x"></i>
+                        <p>Wix</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fas fa-book-open fa-2x"></i>
+                        <p>Moodle</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="integration-card-sm">
+                        <i class="fas fa-chalkboard-teacher fa-2x"></i>
+                        <p>LearnDash</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Automation -->
+        <div class="mb-5">
+            <h3 class="section-subtitle mb-4"><i class="fas fa-bolt me-2"></i>Automation</h3>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="integration-card">
+                        <i class="fas fa-magic fa-3x text-warning"></i>
+                        <h4>Zapier</h4>
+                        <p>Connect to 3000+ apps via Zapier</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="integration-card">
+                        <i class="fas fa-code fa-3x text-success"></i>
+                        <h4>API</h4>
+                        <p>Build custom integrations with our API</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="integration-card">
+                        <i class="fas fa-link fa-3x text-info"></i>
+                        <h4>Webhooks</h4>
+                        <p>Real-time data push to any endpoint</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section py-5 bg-light">
+    <div class="container text-center">
+        <h2 class="mb-4">See pricing for all integrations</h2>
+        <p class="lead mb-4">All integrations included in Pro and Enterprise plans</p>
+        <a href="/pricing" class="btn btn-primary btn-lg">
+            View Pricing <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+    </div>
+</section>
+{% endblock %}

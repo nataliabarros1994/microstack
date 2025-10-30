@@ -1,0 +1,633 @@
+{% extends "base.html" %}
+
+{% block title %}Pricing - Try Saber Feedback free for 30 days{% endblock %}
+
+{% block content %}
+<!-- Pricing Hero -->
+<section class="pricing-hero py-5">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-3">Try Saber Feedback free for 30 days</h1>
+        <p class="lead text-muted">Choose your plan and start today</p>
+    </div>
+</section>
+
+<!-- Pricing Cards -->
+<section class="pricing-section py-5 bg-light">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Bootstrap Plan -->
+            <div class="col-lg-4">
+                <div class="pricing-card h-100">
+                    <div class="pricing-card-header text-center">
+                        <h3 class="fw-bold">BOOTSTRAP</h3>
+                        <div class="price-tag">
+                            <span class="price-amount">$49</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                    </div>
+                    <div class="pricing-card-body">
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check text-success me-2"></i>Unlimited pageviews</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Unlimited feedback</li>
+                            <li><i class="fas fa-check text-success me-2"></i>3 feedback forms</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Custom data</li>
+                            <li><i class="fas fa-check text-success me-2"></i>JavaScript event log</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card-footer">
+                        <button onclick="openPaymentModal('bootstrap', 49)" class="btn btn-primary w-100">Start my free trial</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Startup Plan -->
+            <div class="col-lg-4">
+                <div class="pricing-card featured h-100">
+                    <div class="featured-badge">
+                        <i class="fas fa-star"></i> Most Popular
+                    </div>
+                    <div class="pricing-card-header text-center">
+                        <h3 class="fw-bold">STARTUP</h3>
+                        <div class="price-tag">
+                            <span class="price-amount">$99</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                    </div>
+                    <div class="pricing-card-body">
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check text-success me-2"></i>Unlimited pageviews</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Unlimited feedback</li>
+                            <li><i class="fas fa-check text-success me-2"></i>10 feedback forms</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Custom data</li>
+                            <li><i class="fas fa-check text-success me-2"></i>JavaScript event log</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Screenshots</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Third Party Integrations</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card-footer">
+                        <button onclick="openPaymentModal('startup', 99)" class="btn btn-primary w-100">Start my free trial</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Corporate Plan -->
+            <div class="col-lg-4">
+                <div class="pricing-card h-100">
+                    <div class="pricing-card-header text-center">
+                        <h3 class="fw-bold">CORPORATE</h3>
+                        <div class="price-tag">
+                            <span class="price-amount">$249</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                    </div>
+                    <div class="pricing-card-body">
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check text-success me-2"></i>Unlimited pageviews</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Unlimited feedback</li>
+                            <li><i class="fas fa-check text-success me-2"></i>25 feedback forms</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Custom data</li>
+                            <li><i class="fas fa-check text-success me-2"></i>JavaScript event log</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Screenshots</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Third-party integrations</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Add your own branding</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Priority email support</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card-footer">
+                        <button onclick="openPaymentModal('corporate', 249)" class="btn btn-primary w-100">Start my free trial</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <p class="lead">
+                <strong>Need More?</strong> <a href="/contact" class="text-primary">Get in touch</a> to discuss Saber Feedback's custom enterprise plan options.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonial Section -->
+<section class="testimonial-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="testimonial-box">
+                    <div class="testimonial-icon">
+                        <i class="fas fa-quote-left fa-3x"></i>
+                    </div>
+                    <p class="testimonial-quote">
+                        "We don't know what we would do without Saber Feedback! Our University has embraced it for notes and changes, and it has streamlined our ticketing system, making daily tasks more efficient. Long live Saber Feedback!"
+                    </p>
+                    <div class="testimonial-author d-flex align-items-center mt-4">
+                        <img src="https://ui-avatars.com/api/?name=Jeanna+Goodrich&size=80&background=667eea&color=fff" alt="Jeanna Goodrich Balreira" class="rounded-circle me-3">
+                        <div>
+                            <h5 class="mb-0">Jeanna Goodrich Balreira</h5>
+                            <p class="text-muted mb-0">Associate Director, Web & Creative Services<br>Trinity University</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="accordion accordion-flush" id="pricingFAQ">
+                    <!-- Question 1 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                How do I pay?
+                            </button>
+                        </h3>
+                        <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                            <div class="accordion-body">
+                                We accept payments via major credit cards and PayPal. All payments are processed by FastSpring. Your credit card details are never directly available to anyone at Saber Feedback.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                How does the free trial work?
+                            </button>
+                        </h3>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                            <div class="accordion-body">
+                                All accounts start with a 30-day free trial of the top-level Corporate Plan. No credit card needed.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                Is there a minimum contract length?
+                            </button>
+                        </h3>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                            <div class="accordion-body">
+                                Subscriptions are on a rolling one-month basis. Cancel anytime.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                Can I use Saber Feedback on multiple domains?
+                            </button>
+                        </h3>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                            <div class="accordion-body">
+                                Yes, no domain or subdomain restrictions.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 5 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                When am I billed?
+                            </button>
+                        </h3>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                            <div class="accordion-body">
+                                You're billed when you start a paid account, then monthly.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 6 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                                Is there a guarantee?
+                            </button>
+                        </h3>
+                        <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                            <div class="accordion-body">
+                                Yes — 100% refund of your most recent payment if unsatisfied.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 7 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+                                Do you need a credit card to start the free trial?
+                            </button>
+                        </h3>
+                        <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                            <div class="accordion-body">
+                                No. Just an email address.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 8 -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">
+                                Parlez-vous français ?
+                            </button>
+                        </h3>
+                        <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                            <div class="accordion-body">
+                                Oui! Saber Feedback also supports Spanish, German, Dutch, Italian, Swedish, Czech, Hungarian, Portuguese, Turkish, and Russian.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="cta-section py-5">
+    <div class="container text-center">
+        <h2 class="mb-4">Ready to get started?</h2>
+        <p class="lead mb-4">Start your free 30-day trial today</p>
+        <button onclick="openPaymentModal('startup', 99)" class="btn btn-primary btn-lg">
+            <i class="fas fa-rocket me-2"></i>Start Free Trial
+        </button>
+    </div>
+</section>
+
+<!-- Payment Modal -->
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="paymentModalLabel">
+                    <i class="fas fa-credit-card me-2"></i>Complete Your Purchase - <span id="modalPlanName"></span> Plan
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Plan Summary -->
+                <div class="plan-summary mb-4 p-3 bg-light rounded">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1"><span id="summaryPlanName"></span> Plan</h6>
+                            <p class="text-muted mb-0 small">30-day free trial included</p>
+                        </div>
+                        <div class="text-end">
+                            <h4 class="mb-0 text-primary" id="totalAmount">$0.00</h4>
+                            <p class="text-muted mb-0 small">/month</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Form -->
+                <form id="paymentForm">
+                    <!-- Full Name -->
+                    <div class="mb-3">
+                        <label for="fullName" class="form-label fw-bold">Full Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="fullName" placeholder="John Doe" required>
+                        <div class="invalid-feedback">Please enter your full name</div>
+                    </div>
+
+                    <!-- Card Type Selection -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Card Type <span class="text-danger">*</span></label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="cardType" id="creditCard" value="credit" checked>
+                            <label class="btn btn-outline-primary" for="creditCard">
+                                <i class="fas fa-credit-card me-2"></i>Credit Card
+                            </label>
+                            <input type="radio" class="btn-check" name="cardType" id="debitCard" value="debit">
+                            <label class="btn btn-outline-primary" for="debitCard">
+                                <i class="fas fa-money-check-alt me-2"></i>Debit Card
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Card Brand -->
+                    <div class="mb-3">
+                        <label for="cardBrand" class="form-label fw-bold">Card Brand <span class="text-danger">*</span></label>
+                        <select class="form-select" id="cardBrand" required>
+                            <option value="">Select card brand</option>
+                            <option value="visa">Visa</option>
+                            <option value="mastercard">Mastercard</option>
+                            <option value="amex">American Express</option>
+                            <option value="discover">Discover</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a card brand</div>
+                    </div>
+
+                    <!-- Card Number -->
+                    <div class="mb-3">
+                        <label for="cardNumber" class="form-label fw-bold">Card Number <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                        <div class="invalid-feedback">Please enter a valid 16-digit card number</div>
+                    </div>
+
+                    <!-- Expiration Date and CVV -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="expiryDate" class="form-label fw-bold">Expiration Date <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                            <div class="invalid-feedback">Enter valid date (MM/YY)</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="cvv" class="form-label fw-bold">CVV <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control" id="cvv" placeholder="123" maxlength="4" required>
+                            <div class="invalid-feedback">Enter valid CVV (3-4 digits)</div>
+                        </div>
+                    </div>
+
+                    <!-- Installment Options (visible only for credit cards) -->
+                    <div class="mb-3" id="installmentSection" style="display: none;">
+                        <label for="installments" class="form-label fw-bold">Installments</label>
+                        <select class="form-select" id="installments">
+                            <option value="1">Pay in full (1x)</option>
+                            <option value="2">2x installments</option>
+                            <option value="3">3x installments</option>
+                            <option value="6">6x installments</option>
+                            <option value="12">12x installments</option>
+                        </select>
+                        <div class="installment-details mt-2 text-muted small">
+                            <span id="installmentText"></span>
+                        </div>
+                    </div>
+
+                    <!-- Billing Address (Optional) -->
+                    <div class="mb-3">
+                        <label for="billingAddress" class="form-label fw-bold">Billing Address <span class="text-muted small">(Optional)</span></label>
+                        <textarea class="form-control" id="billingAddress" rows="2" placeholder="123 Main St, City, State, ZIP"></textarea>
+                    </div>
+
+                    <!-- Alternative Payment Methods -->
+                    <div class="alternative-payment mt-4 mb-3">
+                        <h6 class="fw-bold mb-3">Or pay with:</h6>
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-outline-primary" onclick="payWithPayPal()">
+                                <i class="fab fa-paypal me-2"></i>Pay with PayPal
+                            </button>
+                            <button type="button" class="btn btn-outline-dark" onclick="payWithPayoneer()">
+                                <i class="fas fa-wallet me-2"></i>Pay with Payoneer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg" id="submitPaymentBtn">
+                            <i class="fas fa-lock me-2"></i>Complete Payment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center p-5">
+                <div class="success-icon mb-4">
+                    <i class="fas fa-check-circle fa-5x text-success"></i>
+                </div>
+                <h3 class="mb-3">Payment Successful!</h3>
+                <p class="lead mb-4">
+                    Your 30-day trial has started. Welcome aboard!
+                </p>
+                <button type="button" class="btn btn-primary btn-lg" data-bs-dismiss="modal">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PayPal Redirect Modal -->
+<div class="modal fade" id="paypalModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center p-5">
+                <div class="spinner-border text-primary mb-4" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h4 class="mb-3">Redirecting to PayPal...</h4>
+                <p class="text-muted">Please wait while we redirect you to PayPal for secure payment.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payoneer Redirect Modal -->
+<div class="modal fade" id="payoneerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center p-5">
+                <div class="spinner-border text-dark mb-4" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h4 class="mb-3">Redirecting to Payoneer...</h4>
+                <p class="text-muted">Please wait while we redirect you to Payoneer for secure payment.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.pricing-hero {
+    background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+}
+
+.pricing-section {
+    background: #f8f9fa;
+}
+
+.pricing-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.pricing-card.featured {
+    border: 3px solid #667eea;
+    transform: scale(1.05);
+}
+
+.pricing-card.featured:hover {
+    transform: scale(1.08) translateY(-8px);
+}
+
+.featured-badge {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 8px 16px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.pricing-card-header {
+    padding: 2rem 2rem 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.pricing-card-header h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #111827;
+}
+
+.price-tag {
+    margin: 1rem 0;
+}
+
+.price-amount {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #667eea;
+}
+
+.price-period {
+    font-size: 1.125rem;
+    color: #6b7280;
+}
+
+.pricing-card-body {
+    padding: 2rem;
+}
+
+.pricing-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pricing-features li {
+    padding: 0.75rem 0;
+    font-size: 1rem;
+    color: #4b5563;
+}
+
+.pricing-card-footer {
+    padding: 0 2rem 2rem;
+}
+
+.testimonial-box {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #667eea;
+}
+
+.testimonial-icon {
+    color: #667eea;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-quote {
+    font-size: 1.375rem;
+    line-height: 1.8;
+    color: #333;
+    font-style: italic;
+}
+
+.accordion-item {
+    background: white;
+    border: none;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.accordion-button {
+    font-weight: 600;
+    font-size: 1.125rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: #f0f9ff;
+    color: #667eea;
+}
+
+.accordion-body {
+    padding: 1.25rem 1.5rem;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 991px) {
+    .pricing-card.featured {
+        transform: scale(1);
+        margin-bottom: 2rem;
+    }
+}
+
+/* Modal Styling */
+.success-icon {
+    animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.plan-summary {
+    border-left: 4px solid #667eea;
+}
+
+.invalid-feedback {
+    display: none;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #dc3545;
+}
+
+.form-control.is-invalid ~ .invalid-feedback,
+.form-select.is-invalid ~ .invalid-feedback {
+    display: block;
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/payment.js"></script>
+{% endblock %}

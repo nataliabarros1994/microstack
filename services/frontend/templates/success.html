@@ -1,0 +1,294 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to MicroStack - Account Created{% endblock %}
+
+{% block content %}
+<section class="success-section">
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-md-8 col-lg-7">
+                <div class="success-card bg-white p-5 rounded shadow-lg text-center">
+                    <!-- Success Icon -->
+                    <div class="success-icon-wrapper mb-4">
+                        <div class="success-checkmark">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+
+                    <!-- Success Message -->
+                    <h1 class="success-headline mb-3">Welcome to MicroStack!</h1>
+                    <p class="lead text-muted mb-4">
+                        Your free trial account has been successfully created.
+                    </p>
+
+                    <!-- Trial Info Card -->
+                    <div class="trial-info-card bg-light p-4 rounded mb-4">
+                        <div class="row text-center">
+                            <div class="col-md-4 mb-3 mb-md-0">
+                                <div class="info-item">
+                                    <i class="fas fa-calendar-alt fa-2x text-primary mb-2"></i>
+                                    <h5 class="mb-1">30 Days</h5>
+                                    <p class="text-muted small mb-0">Free Trial Period</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3 mb-md-0">
+                                <div class="info-item">
+                                    <i class="fas fa-infinity fa-2x text-primary mb-2"></i>
+                                    <h5 class="mb-1">Unlimited</h5>
+                                    <p class="text-muted small mb-0">Feedback Forms</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="info-item">
+                                    <i class="fas fa-credit-card fa-2x text-primary mb-2"></i>
+                                    <h5 class="mb-1">No Card</h5>
+                                    <p class="text-muted small mb-0">Required</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Next Steps -->
+                    <div class="next-steps mb-4">
+                        <h4 class="mb-3">Get Started in 3 Easy Steps:</h4>
+                        <div class="row text-start">
+                            <div class="col-md-4 mb-3">
+                                <div class="step-card p-3 h-100">
+                                    <div class="step-number mb-2">1</div>
+                                    <h6 class="fw-bold">Set Up Your Profile</h6>
+                                    <p class="small text-muted mb-0">Customize your account settings and preferences</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="step-card p-3 h-100">
+                                    <div class="step-number mb-2">2</div>
+                                    <h6 class="fw-bold">Create Your First Form</h6>
+                                    <p class="small text-muted mb-0">Design a feedback form in just a few clicks</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="step-card p-3 h-100">
+                                    <div class="step-number mb-2">3</div>
+                                    <h6 class="fw-bold">Collect Feedback</h6>
+                                    <p class="small text-muted mb-0">Embed forms and start gathering insights</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="d-grid gap-3 mb-4">
+                        <a href="/dashboard" class="btn btn-primary btn-lg">
+                            <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                        </a>
+                        <a href="/product/overview" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-lightbulb me-2"></i>Explore Features
+                        </a>
+                    </div>
+
+                    <!-- Help Section -->
+                    <div class="help-section p-3 bg-light rounded">
+                        <p class="mb-2">
+                            <i class="fas fa-question-circle text-primary me-2"></i>
+                            <strong>Need help getting started?</strong>
+                        </p>
+                        <p class="text-muted small mb-0">
+                            Check out our <a href="/support" class="text-primary">documentation</a> or
+                            <a href="/contact" class="text-primary">contact support</a> - we're here to help!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Trust Badge -->
+                <div class="text-center mt-4">
+                    <p class="text-white-50 small">
+                        <i class="fas fa-shield-alt me-1"></i>
+                        Your data is secure and protected with enterprise-grade encryption
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.success-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+.success-card {
+    max-width: 800px;
+    margin: 0 auto;
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.success-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.success-checkmark {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s both;
+}
+
+.success-checkmark i {
+    color: white;
+    font-size: 2.5rem;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.success-headline {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.trial-info-card {
+    border: 2px solid #e5e7eb;
+}
+
+.info-item i {
+    opacity: 0.9;
+}
+
+.info-item h5 {
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.step-card {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.step-card:hover {
+    border-color: #667eea;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+    transform: translateY(-2px);
+}
+
+.step-number {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    padding: 0.875rem 1.5rem;
+    font-weight: 600;
+    font-size: 1.125rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-outline-primary {
+    border: 2px solid #667eea;
+    color: #667eea;
+    padding: 0.875rem 1.5rem;
+    font-weight: 600;
+    font-size: 1.125rem;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+.help-section {
+    border: 2px solid #e5e7eb;
+}
+
+@media (max-width: 768px) {
+    .success-section {
+        padding: 1rem;
+    }
+
+    .success-card {
+        padding: 2rem 1.5rem !important;
+    }
+
+    .success-headline {
+        font-size: 1.75rem;
+    }
+
+    .success-checkmark {
+        width: 60px;
+        height: 60px;
+    }
+
+    .success-checkmark i {
+        font-size: 2rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Auto-redirect to dashboard after 10 seconds (optional)
+let countdown = 10;
+const dashboardBtn = document.querySelector('a[href="/dashboard"]');
+
+// Uncomment to enable auto-redirect
+/*
+const countdownInterval = setInterval(() => {
+    countdown--;
+    if (countdown > 0) {
+        dashboardBtn.innerHTML = `<i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard (${countdown}s)`;
+    } else {
+        clearInterval(countdownInterval);
+        window.location.href = '/dashboard';
+    }
+}, 1000);
+*/
+</script>
+{% endblock %}

@@ -1,0 +1,421 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - MicroStack{% endblock %}
+
+{% block content %}
+<!-- Dashboard Header -->
+<section class="dashboard-header py-4 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="mb-2">Your Feedback Dashboard</h1>
+                <p class="text-muted mb-0">Welcome back, <span id="userName">User</span>!</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <button class="btn btn-outline-danger" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Dashboard Stats -->
+<section class="dashboard-stats py-5">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Total Surveys -->
+            <div class="col-md-4">
+                <div class="stat-card bg-white p-4 rounded shadow-sm">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-primary text-white rounded-circle p-3 me-3">
+                            <i class="fas fa-clipboard-list fa-2x"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-0" id="totalSurveys">0</h3>
+                            <p class="text-muted mb-0">Total Surveys</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Responses -->
+            <div class="col-md-4">
+                <div class="stat-card bg-white p-4 rounded shadow-sm">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-success text-white rounded-circle p-3 me-3">
+                            <i class="fas fa-comments fa-2x"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-0" id="totalResponses">0</h3>
+                            <p class="text-muted mb-0">Total Responses</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Forms -->
+            <div class="col-md-4">
+                <div class="stat-card bg-white p-4 rounded shadow-sm">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-warning text-white rounded-circle p-3 me-3">
+                            <i class="fas fa-chart-line fa-2x"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-0" id="activeForms">0</h3>
+                            <p class="text-muted mb-0">Active Forms</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Actions -->
+<section class="quick-actions py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title mb-4">Quick Actions</h2>
+        <div class="row g-4">
+            <!-- Create Survey -->
+            <div class="col-md-4">
+                <div class="action-card bg-white p-4 rounded shadow-sm h-100">
+                    <div class="action-icon text-primary mb-3">
+                        <i class="fas fa-plus-circle fa-3x"></i>
+                    </div>
+                    <h4 class="mb-3">Create New Survey</h4>
+                    <p class="text-muted mb-3">Design a new feedback form and start collecting responses from your users.</p>
+                    <button class="btn btn-primary" id="createSurveyBtn">
+                        <i class="fas fa-plus me-2"></i>Create Survey
+                    </button>
+                </div>
+            </div>
+
+            <!-- View Responses -->
+            <div class="col-md-4">
+                <div class="action-card bg-white p-4 rounded shadow-sm h-100">
+                    <div class="action-icon text-success mb-3">
+                        <i class="fas fa-inbox fa-3x"></i>
+                    </div>
+                    <h4 class="mb-3">View Responses</h4>
+                    <p class="text-muted mb-3">Check all the feedback and responses collected from your surveys.</p>
+                    <button class="btn btn-success" id="viewResponsesBtn">
+                        <i class="fas fa-eye me-2"></i>View Responses
+                    </button>
+                </div>
+            </div>
+
+            <!-- Account Settings -->
+            <div class="col-md-4">
+                <div class="action-card bg-white p-4 rounded shadow-sm h-100">
+                    <div class="action-icon text-info mb-3">
+                        <i class="fas fa-user-cog fa-3x"></i>
+                    </div>
+                    <h4 class="mb-3">Account Settings</h4>
+                    <p class="text-muted mb-3">Manage your profile, preferences, and account security settings.</p>
+                    <button class="btn btn-info" id="settingsBtn">
+                        <i class="fas fa-cog me-2"></i>Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Surveys -->
+<section class="recent-surveys py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title mb-0">Recent Surveys</h2>
+            <a href="#" class="text-primary text-decoration-none">View All →</a>
+        </div>
+
+        <div id="surveysLoading" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="text-muted mt-3">Loading your surveys...</p>
+        </div>
+
+        <div id="surveysList" class="row g-4" style="display: none;">
+            <!-- Surveys will be loaded here dynamically -->
+        </div>
+
+        <div id="noSurveys" class="text-center py-5" style="display: none;">
+            <i class="fas fa-clipboard-list fa-4x text-muted mb-3"></i>
+            <h4>No surveys yet</h4>
+            <p class="text-muted">Create your first survey to start collecting feedback!</p>
+            <button class="btn btn-primary mt-3" onclick="document.getElementById('createSurveyBtn').click()">
+                <i class="fas fa-plus me-2"></i>Create Your First Survey
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Create Survey Modal -->
+<div class="modal fade" id="createSurveyModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create New Survey</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="surveyMessage" class="alert" style="display: none;"></div>
+                <form id="createSurveyForm">
+                    <div class="mb-3">
+                        <label for="surveyTitle" class="form-label">Survey Title *</label>
+                        <input type="text" class="form-control" id="surveyTitle" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="surveyDescription" class="form-label">Description *</label>
+                        <textarea class="form-control" id="surveyDescription" rows="4" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="submitSurveyBtn">
+                    <i class="fas fa-save me-2"></i>Create Survey
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.dashboard-header {
+    border-bottom: 3px solid #667eea;
+}
+
+.stat-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-card {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.action-card:hover {
+    border-color: #667eea;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.action-icon {
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.survey-card {
+    border-left: 4px solid #667eea;
+    transition: all 0.3s ease;
+}
+
+.survey-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Check if user is logged in
+document.addEventListener('DOMContentLoaded', function() {
+    const token = localStorage.getItem('auth_token');
+    const userData = localStorage.getItem('user_data');
+
+    if (!token) {
+        // Redirect to sign in if not authenticated
+        window.location.href = '/signin';
+        return;
+    }
+
+    // Display user name
+    if (userData) {
+        try {
+            const user = JSON.parse(userData);
+            document.getElementById('userName').textContent = user.username || user.email;
+        } catch (e) {
+            console.error('Error parsing user data:', e);
+        }
+    }
+
+    // Load dashboard data
+    loadDashboardStats();
+    loadRecentSurveys();
+});
+
+// Logout functionality
+document.getElementById('logoutBtn').addEventListener('click', function() {
+    localStorage.removeItem('auth_token');
+    localStorage.removeItem('user_data');
+    window.location.href = '/signin';
+});
+
+// Load dashboard statistics
+async function loadDashboardStats() {
+    const token = localStorage.getItem('auth_token');
+
+    try {
+        // Load surveys count
+        const surveysResponse = await fetch('http://localhost:8002/surveys', {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        if (surveysResponse.ok) {
+            const surveys = await surveysResponse.json();
+            document.getElementById('totalSurveys').textContent = surveys.length;
+            document.getElementById('activeForms').textContent = surveys.length;
+        }
+    } catch (error) {
+        console.error('Error loading stats:', error);
+        // Set default values
+        document.getElementById('totalSurveys').textContent = '0';
+        document.getElementById('totalResponses').textContent = '0';
+        document.getElementById('activeForms').textContent = '0';
+    }
+}
+
+// Load recent surveys
+async function loadRecentSurveys() {
+    const token = localStorage.getItem('auth_token');
+    const loadingDiv = document.getElementById('surveysLoading');
+    const listDiv = document.getElementById('surveysList');
+    const noSurveysDiv = document.getElementById('noSurveys');
+
+    try {
+        const response = await fetch('http://localhost:8002/surveys', {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        loadingDiv.style.display = 'none';
+
+        if (response.ok) {
+            const surveys = await response.json();
+
+            if (surveys.length === 0) {
+                noSurveysDiv.style.display = 'block';
+            } else {
+                listDiv.style.display = 'flex';
+                listDiv.innerHTML = surveys.map(survey => `
+                    <div class="col-md-6">
+                        <div class="survey-card bg-white p-4 rounded shadow-sm">
+                            <h5>${survey.title}</h5>
+                            <p class="text-muted">${survey.description}</p>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-primary">
+                                    <i class="fas fa-edit me-1"></i>Edit
+                                </button>
+                                <button class="btn btn-sm btn-success">
+                                    <i class="fas fa-eye me-1"></i>View Responses
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        } else {
+            noSurveysDiv.style.display = 'block';
+        }
+    } catch (error) {
+        loadingDiv.style.display = 'none';
+        noSurveysDiv.style.display = 'block';
+        console.error('Error loading surveys:', error);
+    }
+}
+
+// Create survey button
+document.getElementById('createSurveyBtn').addEventListener('click', function() {
+    const modal = new bootstrap.Modal(document.getElementById('createSurveyModal'));
+    modal.show();
+});
+
+// Submit survey
+document.getElementById('submitSurveyBtn').addEventListener('click', async function() {
+    const btn = this;
+    const originalText = btn.innerHTML;
+    const messageDiv = document.getElementById('surveyMessage');
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating...';
+    messageDiv.style.display = 'none';
+
+    const title = document.getElementById('surveyTitle').value;
+    const description = document.getElementById('surveyDescription').value;
+
+    try {
+        const response = await fetch('http://localhost:8002/surveys', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                id: Date.now(),
+                title: title,
+                description: description
+            })
+        });
+
+        if (response.ok) {
+            messageDiv.className = 'alert alert-success';
+            messageDiv.textContent = 'Survey created successfully!';
+            messageDiv.style.display = 'block';
+
+            // Reload surveys
+            setTimeout(() => {
+                document.getElementById('createSurveyForm').reset();
+                bootstrap.Modal.getInstance(document.getElementById('createSurveyModal')).hide();
+                loadDashboardStats();
+                loadRecentSurveys();
+            }, 1500);
+        } else {
+            throw new Error('Failed to create survey');
+        }
+    } catch (error) {
+        messageDiv.className = 'alert alert-danger';
+        messageDiv.textContent = 'Failed to create survey. Please try again.';
+        messageDiv.style.display = 'block';
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+    }
+});
+
+// View responses button
+document.getElementById('viewResponsesBtn').addEventListener('click', function() {
+    alert('Responses view coming soon! This will show all feedback collected from your surveys.');
+});
+
+// Settings button
+document.getElementById('settingsBtn').addEventListener('click', function() {
+    alert('Account settings coming soon! Here you can update your profile and preferences.');
+});
+</script>
+{% endblock %}

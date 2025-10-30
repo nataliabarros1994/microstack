@@ -1,0 +1,81 @@
+services:
+  # Auth Service
+  - type: web
+    name: microstack-auth-service
+    runtime: python
+    region: oregon
+    plan: free
+    branch: main
+    rootDir: services/auth-service
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: microstack-auth-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: microstack-redis
+          property: connectionString
+    autoDeploy: true
+
+  # API Gateway
+  - type: web
+    name: microstack-api-gateway
+    runtime: node
+    region: oregon
+    plan: free
+    branch: main
+    rootDir: api-gateway
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        sync: false
+      - key: AUTH_SERVICE_URL
+        fromService:
+          type: web
+          name: microstack-auth-service
+          property: host
+      - key: CORS_ORIGINS
+        value: https://your-app.vercel.app
+    autoDeploy: true
+
+  # Web Admin - Renderizado via Vercel
+  # Este arquivo é apenas para os backends
+
+databases:
+  - name: microstack-auth-db
+    databaseName: microstack_auth
+    user: postgres
+    region: oregon
+    plan: free
+
+  - name: microstack-user-db
+    databaseName: microstack_user
+    user: postgres
+    region: oregon
+    plan: free
+
+  - name: microstack-payment-db
+    databaseName: microstack_payment
+    user: postgres
+    region: oregon
+    plan: free
+
+  - name: microstack-redis
+    plan: free
+    region: oregon
+    maxmemoryPolicy: allkeys-lru

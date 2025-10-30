@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+
+{% block title %}Book a Demo - MicroStack{% endblock %}
+
+{% block content %}
+<!-- Demo Hero Section -->
+<section class="demo-hero">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <div class="demo-content">
+                    <span class="badge bg-primary mb-3">SCHEDULE A DEMO</span>
+                    <h1 class="display-4 fw-bold mb-4">See MicroStack in Action</h1>
+                    <p class="lead text-muted mb-4">
+                        Book a personalized demo with our team and discover how MicroStack can transform your feedback collection process.
+                    </p>
+
+                    <div class="benefits-list mb-4">
+                        <div class="benefit-item d-flex align-items-start mb-3">
+                            <i class="fas fa-check-circle text-success fa-lg me-3 mt-1"></i>
+                            <div>
+                                <h6 class="mb-1">30-Minute Personalized Demo</h6>
+                                <p class="text-muted mb-0 small">Tailored to your specific use case and requirements</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item d-flex align-items-start mb-3">
+                            <i class="fas fa-check-circle text-success fa-lg me-3 mt-1"></i>
+                            <div>
+                                <h6 class="mb-1">Live Q&A Session</h6>
+                                <p class="text-muted mb-0 small">Ask our experts anything about MicroStack</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item d-flex align-items-start mb-3">
+                            <i class="fas fa-check-circle text-success fa-lg me-3 mt-1"></i>
+                            <div>
+                                <h6 class="mb-1">Custom Implementation Plan</h6>
+                                <p class="text-muted mb-0 small">Get a roadmap for your team's success</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="demo-form-card bg-white p-5 rounded-4 shadow-lg">
+                    <h3 class="mb-4">Schedule Your Demo</h3>
+
+                    <div id="demoMessage" class="alert" style="display: none;"></div>
+
+                    <form id="demoBookingForm">
+                        <div class="mb-4">
+                            <label for="demoName" class="form-label fw-bold">Full Name *</label>
+                            <input
+                                type="text"
+                                class="form-control form-control-lg"
+                                id="demoName"
+                                name="name"
+                                placeholder="John Doe"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="demoEmail" class="form-label fw-bold">Work Email *</label>
+                            <input
+                                type="email"
+                                class="form-control form-control-lg"
+                                id="demoEmail"
+                                name="email"
+                                placeholder="john@company.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="demoCompany" class="form-label fw-bold">Company Name *</label>
+                            <input
+                                type="text"
+                                class="form-control form-control-lg"
+                                id="demoCompany"
+                                name="company"
+                                placeholder="Acme Inc."
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="demoPhone" class="form-label fw-bold">Phone Number (Optional)</label>
+                            <input
+                                type="tel"
+                                class="form-control form-control-lg"
+                                id="demoPhone"
+                                name="phone"
+                                placeholder="+1 (555) 123-4567"
+                            >
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label for="demoDate" class="form-label fw-bold">Preferred Date *</label>
+                                <input
+                                    type="date"
+                                    class="form-control form-control-lg"
+                                    id="demoDate"
+                                    name="date"
+                                    required
+                                >
+                            </div>
+                            <div class="col-md-6">
+                                <label for="demoTime" class="form-label fw-bold">Preferred Time *</label>
+                                <select class="form-select form-select-lg" id="demoTime" name="time" required>
+                                    <option value="">Select time</option>
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="13:00">1:00 PM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="15:00">3:00 PM</option>
+                                    <option value="16:00">4:00 PM</option>
+                                    <option value="17:00">5:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="demoMessage" class="form-label fw-bold">Tell us about your needs (Optional)</label>
+                            <textarea
+                                class="form-control"
+                                id="demoMessageText"
+                                name="message"
+                                rows="4"
+                                placeholder="Tell us what you'd like to see in the demo..."
+                            ></textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg" id="submitDemoBtn">
+                                <i class="fas fa-calendar-check me-2"></i>Schedule Demo
+                            </button>
+                        </div>
+
+                        <p class="text-muted text-center mt-3 mb-0 small">
+                            <i class="fas fa-lock me-1"></i>Your information is secure and will never be shared.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Success Modal -->
+<div class="modal fade" id="demoSuccessModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center p-5">
+                <div class="success-icon mb-4">
+                    <i class="fas fa-check-circle fa-5x text-success"></i>
+                </div>
+                <h3 class="mb-3">Demo Scheduled!</h3>
+                <p class="lead text-muted mb-4">
+                    Thank you for booking a demo with us. We've sent a confirmation email to <strong id="confirmedEmail"></strong>.
+                </p>
+                <p class="text-muted">
+                    Our team will reach out shortly to confirm your preferred time slot.
+                </p>
+                <button type="button" class="btn btn-primary btn-lg mt-3" data-bs-dismiss="modal">
+                    Got it!
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.demo-hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+.demo-content h1 {
+    color: white;
+}
+
+.demo-content p.lead {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.benefit-item {
+    color: white;
+}
+
+.benefit-item h6 {
+    color: white;
+    font-weight: 600;
+}
+
+.benefit-item .text-muted {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.demo-form-card {
+    animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    padding: 1rem 2rem;
+    font-weight: 600;
+    font-size: 1.125rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.success-icon {
+    animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 991px) {
+    .demo-hero {
+        padding: 1rem 0;
+    }
+
+    .demo-content {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .benefit-item {
+        justify-content: center;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('demoDate').setAttribute('min', today);
+});
+
+// Handle demo booking form submission
+document.getElementById('demoBookingForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const submitBtn = document.getElementById('submitDemoBtn');
+    const messageDiv = document.getElementById('demoMessage');
+    const originalBtnText = submitBtn.innerHTML;
+
+    // Disable button and show loading state
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Scheduling...';
+    messageDiv.style.display = 'none';
+
+    // Get form data
+    const formData = {
+        name: document.getElementById('demoName').value,
+        email: document.getElementById('demoEmail').value,
+        company: document.getElementById('demoCompany').value,
+        phone: document.getElementById('demoPhone').value || '',
+        date: document.getElementById('demoDate').value,
+        time: document.getElementById('demoTime').value,
+        message: document.getElementById('demoMessageText').value || '',
+        timestamp: new Date().toISOString()
+    };
+
+    try {
+        // Submit to backend
+        const response = await fetch('/api/demo/book', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            // Show success modal
+            document.getElementById('confirmedEmail').textContent = formData.email;
+            const modal = new bootstrap.Modal(document.getElementById('demoSuccessModal'));
+            modal.show();
+
+            // Reset form
+            document.getElementById('demoBookingForm').reset();
+        } else {
+            throw new Error(data.message || 'Failed to schedule demo');
+        }
+
+    } catch (error) {
+        // Show error message
+        messageDiv.className = 'alert alert-danger';
+        messageDiv.textContent = 'Failed to schedule demo. Please try again or contact support.';
+        messageDiv.style.display = 'block';
+        console.error('Demo booking error:', error);
+    } finally {
+        // Re-enable button
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+    }
+});
+
+// Close modal and redirect
+document.getElementById('demoSuccessModal').addEventListener('hidden.bs.modal', function() {
+    // Optional: redirect to home or dashboard
+    // window.location.href = '/';
+});
+</script>
+{% endblock %}

@@ -1,0 +1,1749 @@
+{% extends "base.html" %}
+
+{% block title %}MicroStack - Collect feedback that actually improves your website{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="homepage-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="hero-headline">Collect feedback that actually improves your website</h1>
+                <p class="hero-description">Simple, powerful feedback tool that helps you understand your users and build better products. Get real insights from real customers.</p>
+
+                <div class="hero-buttons mt-4">
+                    <a href="/free-trial" class="btn btn-primary btn-lg me-3 btn-animated">
+                        <i class="fas fa-rocket me-2"></i>Start your 30-day free trial
+                    </a>
+                    <a href="/demo" class="btn btn-outline-light btn-lg btn-animated">
+                        <i class="fas fa-calendar-alt me-2"></i>Book a demo
+                    </a>
+                </div>
+
+                <p class="hero-note mt-3">
+                    <i class="fas fa-check-circle text-success me-2"></i>No credit card required
+                    <span class="mx-2">•</span>
+                    <i class="fas fa-check-circle text-success me-2"></i>30-day free trial
+                    <span class="mx-2">•</span>
+                    <i class="fas fa-check-circle text-success me-2"></i>Cancel anytime
+                </p>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-image-container">
+                    <div class="hero-mockup">
+                        <div class="mockup-browser">
+                            <div class="browser-bar">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <div class="browser-content">
+                                <div class="feedback-demo-widget">
+                                    <div class="widget-header">
+                                        <h4><i class="fas fa-comment-dots me-2"></i>Send us your feedback</h4>
+                                    </div>
+                                    <div class="widget-body">
+                                        <form id="heroFeedbackForm">
+                                            <div class="rating-stars mb-3" id="heroRatingStars">
+                                                <i class="fas fa-star" data-rating="1"></i>
+                                                <i class="fas fa-star" data-rating="2"></i>
+                                                <i class="fas fa-star" data-rating="3"></i>
+                                                <i class="fas fa-star" data-rating="4"></i>
+                                                <i class="fas fa-star" data-rating="5"></i>
+                                            </div>
+                                            <input type="hidden" id="heroRatingValue" value="0">
+                                            <div class="demo-textarea">
+                                                <textarea
+                                                    class="form-control"
+                                                    id="heroFeedbackText"
+                                                    rows="3"
+                                                    placeholder="Tell us what you think..."
+                                                    required
+                                                ></textarea>
+                                            </div>
+                                            <div class="demo-button">
+                                                <button type="submit" class="btn btn-primary w-100" id="heroSubmitBtn">
+                                                    <i class="fas fa-paper-plane me-2"></i>Send Feedback
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Floating Feedback Button Demo -->
+                        <div class="floating-feedback-demo">
+                            <button class="floating-feedback-btn">
+                                <i class="fas fa-comment-alt"></i>
+                            </button>
+                            <div class="floating-label">Click to give feedback</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Customer Logos -->
+<section class="customer-logos-section py-5 bg-light">
+    <div class="container">
+        <p class="text-center text-muted mb-4">Trusted by thousands of companies worldwide</p>
+        <div class="row align-items-center justify-content-center g-4">
+            <div class="col-6 col-md-2 text-center">
+                <div class="customer-logo">
+                    <i class="fas fa-hospital fa-2x"></i>
+                    <p class="mt-2 mb-0 small">Healthcare</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-2 text-center">
+                <div class="customer-logo">
+                    <i class="fas fa-university fa-2x"></i>
+                    <p class="mt-2 mb-0 small">Education</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-2 text-center">
+                <div class="customer-logo">
+                    <i class="fas fa-shopping-cart fa-2x"></i>
+                    <p class="mt-2 mb-0 small">E-commerce</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-2 text-center">
+                <div class="customer-logo">
+                    <i class="fas fa-laptop-code fa-2x"></i>
+                    <p class="mt-2 mb-0 small">SaaS</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-2 text-center">
+                <div class="customer-logo">
+                    <i class="fas fa-building fa-2x"></i>
+                    <p class="mt-2 mb-0 small">Enterprise</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Demo Section -->
+<section class="demo-showcase-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="display-5 fw-bold mb-4">See How It Works</h2>
+                <p class="lead mb-4">Watch our interactive demo to see how easy it is for your users to provide feedback. One click, and they're sharing valuable insights!</p>
+                <ul class="feature-list mb-4">
+                    <li><i class="fas fa-check-circle text-success me-2"></i>Instant feedback collection</li>
+                    <li><i class="fas fa-check-circle text-success me-2"></i>Beautiful, customizable widget</li>
+                    <li><i class="fas fa-check-circle text-success me-2"></i>Real-time notifications</li>
+                    <li><i class="fas fa-check-circle text-success me-2"></i>Zero coding required</li>
+                </ul>
+                <button class="btn btn-primary btn-lg btn-animated" onclick="openDemoModal()">
+                    <i class="fas fa-play-circle me-2"></i>Watch Interactive Demo
+                </button>
+            </div>
+            <div class="col-lg-6">
+                <div class="demo-preview-card">
+                    <div class="demo-preview-header">
+                        <span class="demo-dot red"></span>
+                        <span class="demo-dot yellow"></span>
+                        <span class="demo-dot green"></span>
+                        <span class="demo-preview-title">Your Website</span>
+                    </div>
+                    <div class="demo-preview-body">
+                        <div class="demo-content-lines">
+                            <div class="demo-line"></div>
+                            <div class="demo-line short"></div>
+                            <div class="demo-line"></div>
+                            <div class="demo-line medium"></div>
+                        </div>
+                        <button class="demo-feedback-button pulse-animation">
+                            <i class="fas fa-comment-dots"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Animated Demo Modal -->
+<div id="demoModal" class="demo-modal">
+    <div class="demo-modal-content">
+        <button class="demo-modal-close" onclick="closeDemoModal()">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="demo-modal-header">
+            <h3>Interactive Feedback Demo</h3>
+            <p class="text-muted">Watch how your users interact with the feedback widget</p>
+        </div>
+        <div class="demo-modal-body">
+            <!-- Animated Demo Container -->
+            <div class="demo-animation-container">
+                <!-- Stage 1: Website with feedback button -->
+                <div id="demoStage1" class="demo-stage active">
+                    <div class="demo-website">
+                        <div class="demo-website-header">
+                            <div class="demo-website-logo">YourSite</div>
+                            <div class="demo-website-nav">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <div class="demo-website-content">
+                            <div class="demo-content-block"></div>
+                            <div class="demo-content-block short"></div>
+                            <div class="demo-content-block"></div>
+                        </div>
+                        <button id="demoFeedbackBtn" class="demo-website-feedback-btn">
+                            <i class="fas fa-comment-dots"></i>
+                        </button>
+                        <!-- Cursor pointer -->
+                        <div id="demoCursor" class="demo-cursor">
+                            <i class="fas fa-mouse-pointer"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 2: Feedback form appears -->
+                <div id="demoStage2" class="demo-stage">
+                    <div class="demo-website">
+                        <div class="demo-website-header">
+                            <div class="demo-website-logo">YourSite</div>
+                            <div class="demo-website-nav">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <div class="demo-website-content blurred">
+                            <div class="demo-content-block"></div>
+                            <div class="demo-content-block short"></div>
+                            <div class="demo-content-block"></div>
+                        </div>
+                        <div class="demo-feedback-form">
+                            <div class="demo-form-header">
+                                <h4><i class="fas fa-comment-dots me-2"></i>Send us your feedback</h4>
+                            </div>
+                            <div class="demo-form-body">
+                                <div class="demo-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <textarea id="demoTextarea" class="demo-textarea" placeholder="Tell us what you think..."></textarea>
+                                <button id="demoSubmitBtn" class="demo-submit-btn">
+                                    <i class="fas fa-paper-plane me-2"></i>Send Feedback
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 3: Success message -->
+                <div id="demoStage3" class="demo-stage">
+                    <div class="demo-website">
+                        <div class="demo-website-header">
+                            <div class="demo-website-logo">YourSite</div>
+                            <div class="demo-website-nav">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <div class="demo-website-content">
+                            <div class="demo-content-block"></div>
+                            <div class="demo-content-block short"></div>
+                            <div class="demo-content-block"></div>
+                        </div>
+                        <div class="demo-success-message">
+                            <div class="demo-success-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h4>Feedback Sent!</h4>
+                            <p>Thank you for helping us improve</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress indicator -->
+            <div class="demo-progress">
+                <div class="demo-progress-step active" data-step="1">
+                    <div class="demo-progress-dot"></div>
+                    <span>Click Button</span>
+                </div>
+                <div class="demo-progress-step" data-step="2">
+                    <div class="demo-progress-dot"></div>
+                    <span>Fill Form</span>
+                </div>
+                <div class="demo-progress-step" data-step="3">
+                    <div class="demo-progress-dot"></div>
+                    <span>Success!</span>
+                </div>
+            </div>
+        </div>
+        <div class="demo-modal-footer">
+            <button class="btn btn-outline-primary me-3" onclick="restartDemo()">
+                <i class="fas fa-redo me-2"></i>Replay Demo
+            </button>
+            <a href="/signup" class="btn btn-primary">
+                <i class="fas fa-rocket me-2"></i>Start Free Trial
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Features Highlights -->
+<section class="features-highlights py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Everything you need to collect better feedback</h2>
+            <p class="section-subtitle">Powerful features designed for modern teams</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-highlight-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-clipboard-list fa-3x"></i>
+                    </div>
+                    <h3>Customizable Forms</h3>
+                    <p>Create beautiful feedback forms with 14+ field types. Add your branding and match your website's style.</p>
+                    <a href="/product/feedback-forms" class="feature-link">Learn more <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-highlight-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-camera fa-3x"></i>
+                    </div>
+                    <h3>Visual Feedback</h3>
+                    <p>Let users capture screenshots with one click. Get bug reports with full technical context automatically.</p>
+                    <a href="/product/visual-feedback" class="feature-link">Learn more <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-highlight-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-plug fa-3x"></i>
+                    </div>
+                    <h3>Powerful Integrations</h3>
+                    <p>Connect with Jira, Slack, Trello, and 20+ other tools. Send feedback where your team already works.</p>
+                    <a href="/product/integrations" class="feature-link">Learn more <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-highlight-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-bolt fa-3x"></i>
+                    </div>
+                    <h3>Quick Setup</h3>
+                    <p>Get started in less than 5 minutes. Just add one line of code to your website and you're done.</p>
+                    <a href="/product/triggering-feedback" class="feature-link">Learn more <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-highlight-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-chart-line fa-3x"></i>
+                    </div>
+                    <h3>Real-time Analytics</h3>
+                    <p>View feedback as it comes in. Filter, search, and analyze responses with powerful dashboard tools.</p>
+                    <a href="javascript:void(0)" onclick="openDemoModal()" class="feature-link">
+                        <i class="fas fa-play-circle me-2"></i>Watch Demo <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-highlight-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-shield-alt fa-3x"></i>
+                    </div>
+                    <h3>Enterprise Security</h3>
+                    <p>Bank-level encryption, GDPR compliance, and 99.9% uptime. Your data is always safe with us.</p>
+                    <a href="/support" class="feature-link">Learn more <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works-section py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">How MicroStack works</h2>
+            <p class="section-subtitle">Get started in 3 simple steps</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="step-card text-center">
+                    <div class="step-number-large">1</div>
+                    <h3>Add to your website</h3>
+                    <p>Copy and paste one line of code. Takes less than 5 minutes to set up.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card text-center">
+                    <div class="step-number-large">2</div>
+                    <h3>Customize your form</h3>
+                    <p>Design your feedback form to match your brand. Add questions that matter to you.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card text-center">
+                    <div class="step-number-large">3</div>
+                    <h3>Start collecting feedback</h3>
+                    <p>View feedback in your dashboard, email, or send it directly to your favorite tools.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="/product/overview" class="btn btn-primary btn-lg btn-animated">
+                See all features <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Social Proof / Stats -->
+<section class="stats-section py-5">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <h2 class="stat-number">10,000+</h2>
+                    <p class="stat-label">Active Users</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <h2 class="stat-number">5M+</h2>
+                    <p class="stat-label">Feedback Collected</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <h2 class="stat-number">98%</h2>
+                    <p class="stat-label">Satisfaction Rate</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <h2 class="stat-number">150+</h2>
+                    <p class="stat-label">Countries</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonial -->
+<section class="testimonial-section py-5 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="testimonial-large text-center">
+                    <i class="fas fa-quote-left fa-3x text-primary mb-4"></i>
+                    <p class="testimonial-text">"MicroStack has transformed how we collect feedback. The visual feedback feature is invaluable for identifying issues quickly. We've seen a 40% increase in actionable feedback since switching to MicroStack."</p>
+                    <div class="testimonial-author mt-4">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+Johnson&size=64&background=667eea&color=fff" alt="Sarah Johnson" class="rounded-circle mb-3">
+                        <h5 class="mb-1">Sarah Johnson</h5>
+                        <p class="text-muted mb-0">Product Manager, TechCorp</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta-section py-5" id="cta-section">
+    <div class="container text-center">
+        <h2 class="mb-3">Ready to start collecting better feedback?</h2>
+        <p class="lead mb-4">Join thousands of companies improving their products with MicroStack</p>
+        <div>
+            <a href="/free-trial" class="btn btn-primary btn-lg me-3 btn-animated">
+                <i class="fas fa-rocket me-2"></i>Start your 30-day free trial
+            </a>
+            <a href="/pricing" class="btn btn-outline-primary btn-lg btn-animated">
+                View Pricing <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+        <p class="text-muted mt-3 small">No credit card required • Cancel anytime</p>
+    </div>
+</section>
+
+<!-- Feedback Success Modal -->
+<div class="modal fade" id="feedbackSuccessModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center p-5">
+                <div class="success-icon mb-4">
+                    <i class="fas fa-check-circle fa-5x text-success"></i>
+                </div>
+                <h3 class="mb-3">Thank You!</h3>
+                <p class="lead text-muted mb-4">
+                    Your feedback has been received. We appreciate you taking the time to help us improve!
+                </p>
+                <button type="button" class="btn btn-primary btn-lg" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.homepage-hero {
+    padding: 120px 0 80px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.homepage-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+    opacity: 0.3;
+}
+
+.hero-headline {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+.hero-description {
+    font-size: 1.25rem;
+    opacity: 0.95;
+    line-height: 1.6;
+}
+
+.hero-note {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.hero-mockup {
+    position: relative;
+    z-index: 1;
+}
+
+.mockup-browser {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: transform 0.3s ease;
+}
+
+.mockup-browser:hover {
+    transform: perspective(1000px) rotateY(0deg);
+}
+
+.browser-bar {
+    background: #f0f0f0;
+    padding: 12px 16px;
+    display: flex;
+    gap: 8px;
+}
+
+.browser-bar .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.browser-bar .dot.red { background: #ff5f56; }
+.browser-bar .dot.yellow { background: #ffbd2e; }
+.browser-bar .dot.green { background: #27c93f; }
+
+.browser-content {
+    padding: 30px;
+    background: #fafafa;
+    min-height: 300px;
+}
+
+.feedback-demo-widget {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.widget-header h4 {
+    color: #333;
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+}
+
+.demo-textarea {
+    margin-bottom: 16px;
+}
+
+.demo-textarea textarea {
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.9rem;
+}
+
+.demo-textarea textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.demo-button {
+    margin-top: 12px;
+}
+
+.demo-button .btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    padding: 12px 24px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+/* Floating Feedback Button Demo */
+.floating-feedback-demo {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10;
+}
+
+.floating-feedback-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    font-size: 24px;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    cursor: pointer;
+    animation: pulse-feedback 2s ease-in-out infinite;
+    transition: all 0.3s ease;
+}
+
+.floating-feedback-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.floating-label {
+    position: absolute;
+    right: 70px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #667eea;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    animation: fade-slide 3s ease-in-out infinite;
+}
+
+@keyframes pulse-feedback {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+}
+
+@keyframes fade-slide {
+    0%, 100% {
+        opacity: 0;
+        transform: translateY(-50%) translateX(10px);
+    }
+    20%, 80% {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+    }
+}
+
+/* Demo Showcase Section */
+.demo-showcase-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+}
+
+.feature-list li {
+    padding: 8px 0;
+    font-size: 1.1rem;
+}
+
+.demo-preview-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.demo-preview-card:hover {
+    transform: translateY(-10px);
+}
+
+.demo-preview-header {
+    background: #f5f5f5;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.demo-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.demo-dot.red { background: #ff5f56; }
+.demo-dot.yellow { background: #ffbd2e; }
+.demo-dot.green { background: #27c93f; }
+
+.demo-preview-title {
+    margin-left: auto;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.demo-preview-body {
+    padding: 40px 30px;
+    position: relative;
+    height: 300px;
+    background: white;
+}
+
+.demo-content-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.demo-line {
+    height: 12px;
+    background: linear-gradient(90deg, #e0e0e0 0%, #f0f0f0 100%);
+    border-radius: 6px;
+    animation: shimmer 2s infinite;
+}
+
+.demo-line.short { width: 60%; }
+.demo-line.medium { width: 80%; }
+
+.demo-feedback-button {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    font-size: 24px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    cursor: pointer;
+}
+
+.pulse-animation {
+    animation: pulse-feedback 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Demo Modal */
+.demo-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+}
+
+.demo-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.demo-modal-content {
+    background: white;
+    border-radius: 24px;
+    max-width: 900px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.4s ease;
+}
+
+.demo-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f5f5f5;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.demo-modal-close:hover {
+    background: #667eea;
+    color: white;
+    transform: rotate(90deg);
+}
+
+.demo-modal-header {
+    padding: 40px 40px 20px;
+    text-align: center;
+}
+
+.demo-modal-header h3 {
+    color: #667eea;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.demo-modal-body {
+    padding: 20px 40px 40px;
+}
+
+.demo-animation-container {
+    position: relative;
+    min-height: 500px;
+    background: #f8f9fa;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.demo-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 0.5s ease;
+    pointer-events: none;
+}
+
+.demo-stage.active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.demo-website {
+    width: 100%;
+    height: 100%;
+    background: white;
+    padding: 20px;
+    position: relative;
+}
+
+.demo-website-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #667eea;
+    border-radius: 12px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.demo-website-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.demo-website-nav {
+    display: flex;
+    gap: 20px;
+}
+
+.demo-website-nav span {
+    width: 60px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 4px;
+}
+
+.demo-website-content {
+    padding: 30px;
+    transition: filter 0.3s ease;
+}
+
+.demo-website-content.blurred {
+    filter: blur(5px);
+}
+
+.demo-content-block {
+    height: 80px;
+    background: #f0f0f0;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.demo-content-block.short {
+    height: 50px;
+    width: 70%;
+}
+
+.demo-website-feedback-btn {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    font-size: 28px;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: pulse-feedback 2s ease-in-out infinite;
+}
+
+.demo-website-feedback-btn:hover {
+    transform: scale(1.1);
+}
+
+.demo-cursor {
+    position: absolute;
+    font-size: 24px;
+    color: #667eea;
+    pointer-events: none;
+    z-index: 10;
+    animation: moveCursor 2s ease-in-out;
+}
+
+@keyframes moveCursor {
+    0% {
+        bottom: 100px;
+        right: 100px;
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        bottom: 55px;
+        right: 55px;
+        opacity: 0;
+    }
+}
+
+.demo-feedback-form {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 500px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: popIn 0.5s ease;
+    z-index: 10;
+}
+
+@keyframes popIn {
+    0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+.demo-form-header {
+    padding: 25px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 20px 20px 0 0;
+}
+
+.demo-form-header h4 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.demo-form-body {
+    padding: 30px;
+}
+
+.demo-rating {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 30px;
+    color: #ffc107;
+}
+
+.demo-rating i {
+    animation: fillStar 0.3s ease forwards;
+    opacity: 0;
+}
+
+.demo-rating i:nth-child(1) { animation-delay: 0.5s; }
+.demo-rating i:nth-child(2) { animation-delay: 0.7s; }
+.demo-rating i:nth-child(3) { animation-delay: 0.9s; }
+.demo-rating i:nth-child(4) { animation-delay: 1.1s; }
+.demo-rating i:nth-child(5) { animation-delay: 1.3s; }
+
+@keyframes fillStar {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.demo-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    resize: none;
+    margin-bottom: 20px;
+    font-family: inherit;
+}
+
+.demo-textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.demo-submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.demo-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.demo-success-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    animation: successPop 0.6s ease;
+}
+
+@keyframes successPop {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+.demo-success-icon {
+    font-size: 80px;
+    color: #10b981;
+    margin-bottom: 20px;
+    animation: checkBounce 0.8s ease;
+}
+
+@keyframes checkBounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.demo-success-message h4 {
+    font-size: 2rem;
+    color: #1f2937;
+    margin-bottom: 10px;
+}
+
+.demo-success-message p {
+    font-size: 1.1rem;
+    color: #6b7280;
+}
+
+.demo-progress {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 30px;
+    padding: 20px;
+}
+
+.demo-progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.demo-progress-step::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 100%;
+    width: 40px;
+    height: 2px;
+    background: #e5e7eb;
+    transition: background 0.3s ease;
+}
+
+.demo-progress-step:last-child::after {
+    display: none;
+}
+
+.demo-progress-step.active::after {
+    background: #667eea;
+}
+
+.demo-progress-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #e5e7eb;
+    transition: all 0.3s ease;
+}
+
+.demo-progress-step.active .demo-progress-dot {
+    background: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+}
+
+.demo-progress-step span {
+    font-size: 0.9rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.demo-progress-step.active span {
+    color: #667eea;
+    font-weight: 600;
+}
+
+.demo-modal-footer {
+    padding: 20px 40px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.customer-logo {
+    padding: 20px;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.customer-logo:hover {
+    opacity: 1;
+}
+
+.feature-highlight-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.feature-highlight-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.feature-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.feature-highlight-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.feature-link {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.feature-link:hover {
+    color: #764ba2;
+    transform: translateX(5px);
+}
+
+.step-number-large {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #667eea;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 1.125rem;
+    color: #6b7280;
+    margin: 0;
+}
+
+.testimonial-large {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.testimonial-text {
+    font-size: 1.5rem;
+    line-height: 1.8;
+    color: #333;
+    font-style: italic;
+}
+
+@media (max-width: 991px) {
+    .hero-headline {
+        font-size: 2.5rem;
+    }
+
+    .hero-description {
+        font-size: 1.125rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-headline {
+        font-size: 2rem;
+    }
+
+    .testimonial-text {
+        font-size: 1.125rem;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+}
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Button Animations and Hover States */
+.btn-animated {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn-animated:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-animated:active {
+    transform: translateY(-1px);
+}
+
+.btn-primary.btn-animated {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+}
+
+.btn-primary.btn-animated:hover {
+    background: linear-gradient(135deg, #5568d3 0%, #653a8b 100%);
+}
+
+.btn-outline-light.btn-animated {
+    border: 2px solid white;
+    color: white;
+    background: transparent;
+}
+
+.btn-outline-light.btn-animated:hover {
+    background: white;
+    color: #667eea;
+}
+
+.btn-outline-primary.btn-animated {
+    border: 2px solid #667eea;
+    color: #667eea;
+    background: transparent;
+}
+
+.btn-outline-primary.btn-animated:hover {
+    background: #667eea;
+    color: white;
+}
+
+/* Feature Link Hover */
+.feature-link {
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.feature-link:hover {
+    transform: translateX(5px);
+}
+
+/* Hero Feedback Form - Interactive Stars */
+#heroRatingStars {
+    cursor: pointer;
+    user-select: none;
+}
+
+#heroRatingStars i {
+    color: #e5e7eb;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+#heroRatingStars i:hover,
+#heroRatingStars i.active {
+    color: #fbbf24;
+    transform: scale(1.1);
+}
+
+#heroRatingStars i.text-warning {
+    color: #fbbf24 !important;
+}
+
+#heroFeedbackText {
+    transition: all 0.3s ease;
+}
+
+#heroFeedbackText:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+}
+
+#heroSubmitBtn {
+    transition: all 0.3s ease;
+}
+
+#heroSubmitBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+#heroSubmitBtn:active {
+    transform: translateY(0);
+}
+
+/* Success Modal Animation */
+.success-icon {
+    animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Smooth Scroll for Navigation Links
+document.addEventListener('DOMContentLoaded', function() {
+    // Add smooth scrolling to all links with hash
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Add animation to buttons on hover
+    const buttons = document.querySelectorAll('.btn-animated');
+    buttons.forEach(button => {
+        button.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-3px)';
+        });
+        button.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+});
+
+// Animated Demo Modal Control
+let demoAnimationTimeout;
+let currentStage = 1;
+
+function openDemoModal() {
+    const modal = document.getElementById('demoModal');
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    // Reset and start animation
+    currentStage = 1;
+    resetDemo();
+    startDemoAnimation();
+}
+
+function closeDemoModal() {
+    const modal = document.getElementById('demoModal');
+    modal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+
+    // Clear any running animations
+    if (demoAnimationTimeout) {
+        clearTimeout(demoAnimationTimeout);
+    }
+    resetDemo();
+}
+
+function resetDemo() {
+    // Reset all stages
+    document.querySelectorAll('.demo-stage').forEach(stage => {
+        stage.classList.remove('active');
+    });
+
+    // Reset progress indicators
+    document.querySelectorAll('.demo-progress-step').forEach(step => {
+        step.classList.remove('active');
+    });
+
+    // Clear textarea
+    const textarea = document.getElementById('demoTextarea');
+    if (textarea) {
+        textarea.value = '';
+    }
+
+    // Reset to stage 1
+    document.getElementById('demoStage1').classList.add('active');
+    document.querySelector('.demo-progress-step[data-step="1"]').classList.add('active');
+    currentStage = 1;
+}
+
+function startDemoAnimation() {
+    // Stage 1: Show cursor moving to button (2 seconds)
+    setTimeout(() => {
+        // Transition to Stage 2
+        transitionToStage(2);
+
+        // Stage 2: Fill form (3 seconds for stars + typing)
+        setTimeout(() => {
+            // Simulate typing
+            const textarea = document.getElementById('demoTextarea');
+            const message = "Great product! Love the new features.";
+            let i = 0;
+
+            const typingInterval = setInterval(() => {
+                if (i < message.length) {
+                    textarea.value += message.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typingInterval);
+
+                    // Wait a bit, then show submission
+                    setTimeout(() => {
+                        // Transition to Stage 3 (Success)
+                        transitionToStage(3);
+
+                        // After showing success for 2 seconds, offer replay
+                        setTimeout(() => {
+                            // Keep success screen visible
+                        }, 2000);
+                    }, 500);
+                }
+            }, 50);
+        }, 2000);
+    }, 2500);
+}
+
+function transitionToStage(stageNumber) {
+    // Hide all stages
+    document.querySelectorAll('.demo-stage').forEach(stage => {
+        stage.classList.remove('active');
+    });
+
+    // Show target stage
+    document.getElementById('demoStage' + stageNumber).classList.add('active');
+
+    // Update progress
+    document.querySelectorAll('.demo-progress-step').forEach(step => {
+        const stepNum = parseInt(step.getAttribute('data-step'));
+        if (stepNum <= stageNumber) {
+            step.classList.add('active');
+        } else {
+            step.classList.remove('active');
+        }
+    });
+
+    currentStage = stageNumber;
+}
+
+function restartDemo() {
+    if (demoAnimationTimeout) {
+        clearTimeout(demoAnimationTimeout);
+    }
+    resetDemo();
+    startDemoAnimation();
+}
+
+// Close modal on outside click
+document.addEventListener('click', function(event) {
+    const modal = document.getElementById('demoModal');
+    if (event.target === modal) {
+        closeDemoModal();
+    }
+});
+
+// Close modal on Escape key
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeDemoModal();
+    }
+});
+
+// ========== HERO FEEDBACK FORM FUNCTIONALITY ==========
+// Star rating functionality
+let heroSelectedRating = 0;
+const heroStars = document.querySelectorAll('#heroRatingStars i');
+const heroRatingValue = document.getElementById('heroRatingValue');
+
+// Star hover effect
+heroStars.forEach((star, index) => {
+    star.addEventListener('mouseenter', function() {
+        highlightStars(index + 1);
+    });
+});
+
+// Star click to select rating
+heroStars.forEach((star, index) => {
+    star.addEventListener('click', function() {
+        heroSelectedRating = index + 1;
+        heroRatingValue.value = heroSelectedRating;
+        highlightStars(heroSelectedRating);
+    });
+});
+
+// Reset stars on mouse leave
+document.getElementById('heroRatingStars').addEventListener('mouseleave', function() {
+    if (heroSelectedRating > 0) {
+        highlightStars(heroSelectedRating);
+    } else {
+        resetHeroStars();
+    }
+});
+
+function highlightStars(count) {
+    heroStars.forEach((star, index) => {
+        if (index < count) {
+            star.classList.add('text-warning');
+            star.classList.remove('text-muted');
+        } else {
+            star.classList.remove('text-warning');
+            star.classList.add('text-muted');
+        }
+    });
+}
+
+function resetHeroStars() {
+    heroStars.forEach(star => {
+        star.classList.remove('text-warning');
+        star.classList.add('text-muted');
+    });
+}
+
+// Form submission
+document.getElementById('heroFeedbackForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const submitBtn = document.getElementById('heroSubmitBtn');
+    const feedbackText = document.getElementById('heroFeedbackText').value;
+    const rating = heroRatingValue.value;
+    const originalBtnText = submitBtn.innerHTML;
+
+    // Validation
+    if (!feedbackText.trim()) {
+        alert('Please enter your feedback before submitting.');
+        return;
+    }
+
+    if (rating === '0' || !rating) {
+        alert('Please select a star rating before submitting.');
+        return;
+    }
+
+    // Disable button and show loading state
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+
+    try {
+        // Submit to backend
+        const response = await fetch('/api/feedback/submit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                rating: parseInt(rating),
+                feedback: feedbackText,
+                email: ''
+            })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            // Show success modal
+            const modal = new bootstrap.Modal(document.getElementById('feedbackSuccessModal'));
+            modal.show();
+
+            // Reset form
+            document.getElementById('heroFeedbackForm').reset();
+            heroSelectedRating = 0;
+            heroRatingValue.value = '0';
+            resetHeroStars();
+        } else {
+            throw new Error(data.message || 'Failed to submit feedback');
+        }
+
+    } catch (error) {
+        alert('Failed to submit feedback. Please try again or contact support.');
+        console.error('Feedback submission error:', error);
+    } finally {
+        // Re-enable button
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+    }
+});
+</script>
+{% endblock %}

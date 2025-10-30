@@ -1,0 +1,427 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel - MicroStack{% endblock %}
+
+{% block content %}
+<section class="admin-section py-5">
+    <div class="container-fluid px-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="admin-title mb-2">
+                            <i class="fas fa-shield-alt me-2"></i>Admin Panel
+                        </h1>
+                        <p class="text-muted">Manage users and view platform statistics</p>
+                    </div>
+                    <div>
+                        <a href="/dashboard" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert Message -->
+        <div id="adminMessage" class="alert" style="display: none;"></div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="stat-card bg-primary text-white">
+                    <div class="stat-icon">
+                        <i class="fas fa-users fa-2x"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalUsers" class="stat-number">0</h3>
+                        <p class="stat-label">Total Users</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-card bg-success text-white">
+                    <div class="stat-icon">
+                        <i class="fas fa-gift fa-2x"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="freeTrialUsers" class="stat-number">0</h3>
+                        <p class="stat-label">Free Trial Users</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-card bg-info text-white">
+                    <div class="stat-icon">
+                        <i class="fas fa-crown fa-2x"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="activePaidUsers" class="stat-number">0</h3>
+                        <p class="stat-label">Active Paid Users</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-card bg-danger text-white">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-slash fa-2x"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="inactiveUsers" class="stat-number">0</h3>
+                        <p class="stat-label">Inactive Users</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="fas fa-table me-2"></i>User Management
+                            </h5>
+                            <div>
+                                <input type="text" id="searchUsers" class="form-control" placeholder="Search users...">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="usersTable">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Plan Type</th>
+                                        <th>Trial Status</th>
+                                        <th>Newsletter</th>
+                                        <th>Status</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    <tr>
+                                        <td colspan="9" class="text-center py-4">
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                            <p class="mt-2 text-muted">Loading users...</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.admin-section {
+    background: #f8f9fa;
+    min-height: 100vh;
+    padding-top: 100px;
+}
+
+.admin-title {
+    color: #667eea;
+    font-weight: 700;
+}
+
+.stat-card {
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    align-items-center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    margin-right: 20px;
+    opacity: 0.8;
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.stat-label {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.table th {
+    font-weight: 600;
+    color: #495057;
+    font-size: 0.9rem;
+    border-top: none;
+}
+
+.table td {
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+.badge-plan {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+.badge-free-trial {
+    background: #10b981;
+    color: white;
+}
+
+.badge-pro {
+    background: #667eea;
+    color: white;
+}
+
+.badge-enterprise {
+    background: #f59e0b;
+    color: white;
+}
+
+.badge-admin {
+    background: #ef4444;
+    color: white;
+}
+
+.badge-trial-active {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.badge-trial-expired {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-trial-na {
+    background: #e5e7eb;
+    color: #6b7280;
+}
+
+.btn-action {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+}
+
+#searchUsers {
+    max-width: 300px;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let allUsers = [];
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Check authentication
+    const token = localStorage.getItem('auth_token');
+    const userData = JSON.parse(localStorage.getItem('user_data') || '{}');
+
+    if (!token) {
+        window.location.href = '/signin';
+        return;
+    }
+
+    // Check if user is admin
+    if (userData.username !== 'admin') {
+        showMessage('Access denied. Admin privileges required.', 'danger');
+        setTimeout(() => {
+            window.location.href = '/dashboard';
+        }, 2000);
+        return;
+    }
+
+    // Load admin data
+    loadAdminData(token);
+
+    // Search functionality
+    document.getElementById('searchUsers').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        filterUsers(searchTerm);
+    });
+});
+
+async function loadAdminData(token) {
+    try {
+        const response = await fetch('http://localhost:8001/admin/users', {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to load admin data');
+        }
+
+        const data = await response.json();
+        allUsers = data.users;
+
+        // Update statistics
+        document.getElementById('totalUsers').textContent = data.total_users;
+        document.getElementById('freeTrialUsers').textContent = data.statistics.free_trial;
+        document.getElementById('activePaidUsers').textContent = data.statistics.active_paid;
+        document.getElementById('inactiveUsers').textContent = data.statistics.inactive;
+
+        // Populate users table
+        populateUsersTable(data.users);
+
+    } catch (error) {
+        console.error('Error loading admin data:', error);
+        showMessage('Failed to load admin data. Please try again.', 'danger');
+        document.getElementById('usersTableBody').innerHTML = `
+            <tr>
+                <td colspan="9" class="text-center py-4 text-danger">
+                    <i class="fas fa-exclamation-triangle fa-2x mb-3"></i>
+                    <p>Failed to load users data</p>
+                </td>
+            </tr>
+        `;
+    }
+}
+
+function populateUsersTable(users) {
+    const tbody = document.getElementById('usersTableBody');
+
+    if (users.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="9" class="text-center py-4 text-muted">
+                    <i class="fas fa-users fa-2x mb-3"></i>
+                    <p>No users found</p>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = users.map(user => `
+        <tr data-user-id="${user.id}">
+            <td><strong>#${user.id}</strong></td>
+            <td>
+                <i class="fas fa-user me-2 text-muted"></i>${user.username}
+            </td>
+            <td>${user.email}</td>
+            <td>
+                <span class="badge badge-plan badge-${user.plan_type.replace('_', '-')}">
+                    ${formatPlanType(user.plan_type)}
+                </span>
+            </td>
+            <td>
+                ${formatTrialStatus(user)}
+            </td>
+            <td class="text-center">
+                ${user.newsletter ? '<i class="fas fa-check-circle text-success"></i>' : '<i class="fas fa-times-circle text-muted"></i>'}
+            </td>
+            <td>
+                <span class="badge ${user.is_active ? 'bg-success' : 'bg-secondary'}">
+                    ${user.is_active ? 'Active' : 'Inactive'}
+                </span>
+            </td>
+            <td>
+                <small class="text-muted">${formatDate(user.created_at)}</small>
+            </td>
+            <td>
+                <button class="btn btn-sm btn-outline-primary btn-action" onclick="viewUser(${user.id})">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function formatPlanType(planType) {
+    const planNames = {
+        'free_trial': 'Free Trial',
+        'pro': 'Pro',
+        'enterprise': 'Enterprise',
+        'admin': 'Admin'
+    };
+    return planNames[planType] || planType;
+}
+
+function formatTrialStatus(user) {
+    if (user.trial_status === 'active') {
+        return `
+            <span class="badge badge-trial-active">
+                <i class="fas fa-clock me-1"></i>${user.trial_days_remaining} days left
+            </span>
+        `;
+    } else if (user.trial_status === 'expired') {
+        return `<span class="badge badge-trial-expired">Expired</span>`;
+    } else {
+        return `<span class="badge badge-trial-na">N/A</span>`;
+    }
+}
+
+function formatDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    });
+}
+
+function filterUsers(searchTerm) {
+    const filteredUsers = allUsers.filter(user => {
+        return user.username.toLowerCase().includes(searchTerm) ||
+               user.email.toLowerCase().includes(searchTerm) ||
+               user.plan_type.toLowerCase().includes(searchTerm);
+    });
+    populateUsersTable(filteredUsers);
+}
+
+function viewUser(userId) {
+    const user = allUsers.find(u => u.id === userId);
+    if (user) {
+        alert(`User Details:\n\nID: ${user.id}\nUsername: ${user.username}\nEmail: ${user.email}\nPlan: ${formatPlanType(user.plan_type)}\nCreated: ${formatDate(user.created_at)}`);
+    }
+}
+
+function showMessage(message, type) {
+    const messageDiv = document.getElementById('adminMessage');
+    messageDiv.className = `alert alert-${type}`;
+    messageDiv.textContent = message;
+    messageDiv.style.display = 'block';
+
+    setTimeout(() => {
+        messageDiv.style.display = 'none';
+    }, 5000);
+}
+</script>
+{% endblock %}

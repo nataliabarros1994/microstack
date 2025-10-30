@@ -1,0 +1,240 @@
+version: '3.8'
+
+services:
+  # PostgreSQL - Auth Service
+  postgres-auth:
+    image: postgres:16-alpine
+    container_name: microstack-postgres-auth
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: microstack_auth
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-auth-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - microstack-network
+
+  # PostgreSQL - Survey Service
+  postgres-survey:
+    image: postgres:16-alpine
+    container_name: microstack-postgres-survey
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: microstack_survey
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-survey-data:/var/lib/postgresql/data
+      - ../../services/survey-service/migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - microstack-network
+
+  # PostgreSQL - Payment Service
+  postgres-payment:
+    image: postgres:16-alpine
+    container_name: microstack-postgres-payment
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: microstack_payment
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres-payment-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - microstack-network
+
+  # Redis - Cache & Sessions
+  redis:
+    image: redis:7-alpine
+    container_name: microstack-redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - microstack-network
+
+  # RabbitMQ - Message Broker
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: microstack-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
+    ports:
+      - "5673:5672"   # AMQP
+      - "15673:15672" # Management UI
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - microstack-network
+
+  # Auth Service
+  auth-service:
+    build:
+      context: ../../services/auth-service
+      dockerfile: ../../infrastructure/docker/Dockerfiles/Dockerfile.python
+    container_name: microstack-auth-service
+    environment:
+      PORT: 8000
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres-auth:5432/microstack_auth
+      JWT_SECRET: dev-secret-key-change-in-production
+      REDIS_URL: redis://redis:6379  # Internal Docker network
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../../services/auth-service:/app
+      - ../../services/shared:/app/shared
+    depends_on:
+      postgres-auth:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - microstack-network
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: ../../api-gateway
+      dockerfile: ../infrastructure/docker/Dockerfiles/Dockerfile.node
+    container_name: microstack-api-gateway
+    environment:
+      PORT: 3000
+      NODE_ENV: development
+      JWT_SECRET: dev-secret-key-change-in-production
+      AUTH_SERVICE_URL: http://auth-service:8000
+      USER_SERVICE_URL: http://user-service:8001
+      PAYMENT_SERVICE_URL: http://payment-service:8002
+      REDIS_URL: redis://redis:6379
+      CORS_ORIGINS: http://localhost:3001,http://localhost:19006
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../../api-gateway:/app
+      - ../../shared:/app/shared
+      - /app/node_modules
+    depends_on:
+      - auth-service
+      - redis
+    networks:
+      - microstack-network
+    command: npm run dev
+
+  # Web Admin (Next.js + tRPC)
+  web-admin:
+    build:
+      context: ../../web-admin
+      dockerfile: ../infrastructure/docker/Dockerfiles/Dockerfile.nextjs
+    container_name: microstack-web-admin
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_API_URL: http://localhost:3000
+    ports:
+      - "3001:3000"
+    volumes:
+      - ../../web-admin:/app
+      - ../../shared:/app/shared
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - api-gateway
+    networks:
+      - microstack-network
+    command: npm run dev
+
+  # Survey Service
+  survey-service:
+    build:
+      context: ../../services/survey-service
+      dockerfile: ../../infrastructure/docker/Dockerfiles/Dockerfile.python
+    container_name: microstack-survey-service
+    environment:
+      PORT: 8001
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres-survey:5432/microstack_survey
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: dev-secret-key-change-in-production
+      JWT_ALGORITHM: HS256
+    ports:
+      - "8001:8001"
+    volumes:
+      - ../../services/survey-service:/app
+      - ../../services/shared:/app/shared
+    depends_on:
+      postgres-survey:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - microstack-network
+    command: uvicorn main:app --host 0.0.0.0 --port 8001 --reload
+
+  # Response Service
+  response-service:
+    build:
+      context: ../../services/response-service
+      dockerfile: ../../infrastructure/docker/Dockerfiles/Dockerfile.python
+    container_name: microstack-response-service
+    environment:
+      PORT: 8002
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres-survey:5432/microstack_survey
+      REDIS_URL: redis://redis:6379
+      RATE_LIMIT_PER_IP: 100
+      RATE_LIMIT_WINDOW_SECONDS: 3600
+    ports:
+      - "8002:8002"
+    volumes:
+      - ../../services/response-service:/app
+      - ../../services/shared:/app/shared
+    depends_on:
+      postgres-survey:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - microstack-network
+    command: uvicorn main:app --host 0.0.0.0 --port 8002 --reload
+
+networks:
+  microstack-network:
+    driver: bridge
+
+volumes:
+  postgres-auth-data:
+  postgres-survey-data:
+  postgres-payment-data:
+  redis-data:
+  rabbitmq-data:

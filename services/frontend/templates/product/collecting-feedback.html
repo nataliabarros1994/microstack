@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Collecting Feedback - MicroStack{% endblock %}
+
+{% block content %}
+<section class="product-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <span class="badge bg-info mb-3">COLLECTING FEEDBACK</span>
+                <h1 class="display-4 fw-bold">Through your dashboard, email, or integrations</h1>
+                <p class="lead mt-3">Receive feedback wherever you work. View it in our dashboard, get it in your inbox, or send it directly to your favorite tools.</p>
+                <div class="mt-4">
+                    <a href="/trial" class="btn btn-primary btn-lg">
+                        <i class="fas fa-rocket me-2"></i>Start Free Trial
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="dashboard-preview-img text-center">
+                    <i class="fas fa-chart-bar fa-5x text-info mb-3"></i>
+                    <h5>View feedback in real-time</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="collection-methods-section py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Three ways to collect feedback</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="method-card">
+                    <i class="fas fa-tachometer-alt fa-3x text-primary mb-3"></i>
+                    <h3>Simple Dashboard</h3>
+                    <p>View all feedback in one place with powerful filters, search, and analytics.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check text-success me-2"></i>Real-time updates</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Advanced filtering</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Export to CSV</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Team collaboration</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="method-card">
+                    <i class="fas fa-envelope fa-3x text-success mb-3"></i>
+                    <h3>Feedback in Your Inbox</h3>
+                    <p>Get instant email notifications when new feedback arrives.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check text-success me-2"></i>Instant notifications</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Customizable templates</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Multiple recipients</li>
+                        <li><i class="fas fa-check text-success me-2"></i>Daily/weekly digests</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="method-card">
+                    <i class="fas fa-plug fa-3x text-warning mb-3"></i>
+                    <h3>Integrations</h3>
+                    <p>Send feedback directly to your project management and communication tools.</p>
+                    <div class="integration-logos mt-3">
+                        <span class="badge bg-secondary m-1">Jira</span>
+                        <span class="badge bg-secondary m-1">Trello</span>
+                        <span class="badge bg-secondary m-1">Slack</span>
+                        <span class="badge bg-secondary m-1">Zapier</span>
+                    </div>
+                    <a href="/product/integrations" class="btn btn-outline-primary mt-3">See All Integrations</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-features py-5">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">Dashboard Features</h2>
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="feature-stat">
+                    <i class="fas fa-filter"></i>
+                    <h4>Smart Filters</h4>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="feature-stat">
+                    <i class="fas fa-search"></i>
+                    <h4>Quick Search</h4>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="feature-stat">
+                    <i class="fas fa-chart-pie"></i>
+                    <h4>Analytics</h4>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="feature-stat">
+                    <i class="fas fa-tags"></i>
+                    <h4>Tagging</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section py-5">
+    <div class="container text-center">
+        <h2 class="mb-4">Start collecting feedback your way</h2>
+        <p class="lead mb-4">Choose the method that works best for your team</p>
+        <div>
+            <a href="/trial" class="btn btn-primary btn-lg me-3">
+                <i class="fas fa-rocket me-2"></i>Start Free Trial
+            </a>
+            <a href="/product/integrations" class="btn btn-outline-primary btn-lg">
+                View Integrations <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,515 @@
+# MicroStack
+
+**Plataforma SaaS de Microserviços Escalável**
+
+Stack completa com Python (FastAPI), React Native, Next.js (T3 Stack), e muito mais.
+
+---
+
+## 📋 Índice
+
+- [Visão Geral](#visão-geral)
+- [Tecnologias](#tecnologias)
+- [Arquitetura](#arquitetura)
+- [Quick Start](#quick-start)
+- [Estrutura do Projeto](#estrutura-do-projeto)
+- [Desenvolvimento](#desenvolvimento)
+- [Produção](#produção)
+- [Contribuindo](#contribuindo)
+
+---
+
+## 🎯 Visão Geral
+
+MicroStack é uma plataforma SaaS completa construída com arquitetura de microserviços, oferecendo:
+
+- **Escalabilidade horizontal**: Cada serviço pode escalar independentemente
+- **Type-safety**: Tipos compartilhados entre TypeScript e Python
+- **Developer Experience**: Hot reload, debugging facilitado, documentação automática
+- **Production-ready**: Docker, Kubernetes, observabilidade integrada
+
+### Componentes Principais
+
+1. **API Gateway** (Node.js + Express): Ponto de entrada único, autenticação, rate limiting
+2. **Microserviços Python** (FastAPI): Auth, User, Payment services
+3. **Web Admin** (Next.js + tRPC): Painel administrativo
+4. **Mobile App** (React Native): Aplicativo móvel
+5. **Shared Library**: Tipos e schemas compartilhados
+
+---
+
+## 🛠 Tecnologias
+
+### Backend
+- **Python 3.12**: Linguagem principal dos microserviços
+- **FastAPI**: Framework web moderno e performático
+- **PostgreSQL**: Banco de dados relacional
+- **Redis**: Cache e sessões
+- **RabbitMQ**: Message broker para eventos
+
+### Frontend
+- **Next.js 15**: Framework React com App Router
+- **tRPC**: Type-safe APIs
+- **React Query**: Data fetching e cache
+- **Tailwind CSS**: Estilização
+- **Zod**: Validação e schemas
+
+### Mobile
+- **React Native**: Framework mobile cross-platform
+- **Expo**: Ferramentas de desenvolvimento
+- **Zustand**: Gerenciamento de estado
+
+### Infrastructure
+- **Docker & Docker Compose**: Containerização
+- **Kubernetes**: Orquestração (produção)
+- **Nginx**: Reverse proxy
+- **Prometheus + Grafana**: Monitoramento
+
+---
+
+## 🏗 Arquitetura
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                          Internet                                │
+└──────────────────────┬──────────────────────────────────────────┘
+                       │
+        ┌──────────────┴──────────────┐
+        │                             │
+   ┌────▼──────┐             ┌────────▼────────┐
+   │  Web App  │             │   Mobile App    │
+   │ (Next.js) │             │ (React Native)  │
+   └────┬──────┘             └────────┬────────┘
+        │                             │
+        └──────────────┬──────────────┘
+                       │
+              ┌────────▼─────────┐
+              │   API Gateway    │
+              │  (Node.js)       │
+              │  - Auth          │
+              │  - Rate Limiting │
+              │  - Routing       │
+              └────────┬─────────┘
+                       │
+        ┌──────────────┼──────────────┐
+        │              │              │
+  ┌─────▼────┐   ┌────▼────┐   ┌────▼─────┐
+  │   Auth   │   │  User   │   │ Payment  │
+  │ Service  │   │ Service │   │ Service  │
+  │(FastAPI) │   │(FastAPI)│   │(FastAPI) │
+  └─────┬────┘   └────┬────┘   └────┬─────┘
+        │             │              │
+  ┌─────▼────┐   ┌───▼─────┐   ┌───▼──────┐
+  │Postgres  │   │Postgres │   │Postgres  │
+  │  Auth    │   │  User   │   │ Payment  │
+  └──────────┘   └─────────┘   └──────────┘
+                       │
+                 ┌─────▼──────┐
+                 │  RabbitMQ  │
+                 │ (Events)   │
+                 └────────────┘
+```
+
+### Fluxo de Autenticação
+
+```typescript
+1. User → Web/Mobile: Login
+2. Web/Mobile → API Gateway: POST /api/auth/login
+3. API Gateway → Auth Service: POST /login
+4. Auth Service → Database: Verify credentials
+5. Auth Service → API Gateway: JWT Token
+6. API Gateway → Web/Mobile: JWT Token
+7. Web/Mobile: Store token & redirect
+```
+
+---
+
+## 🚀 Quick Start
+
+### Pré-requisitos
+
+- **Node.js 20+**
+- **Python 3.12+**
+- **Docker & Docker Compose**
+- **Git**
+
+### Instalação
+
+```bash
+# 1. Clone o repositório
+git clone https://github.com/seu-usuario/microstack.git
+cd microstack
+
+# 2. Execute o script de setup
+chmod +x scripts/setup.sh
+./scripts/setup.sh
+
+# 3. Inicie os serviços com Docker Compose
+cd infrastructure/docker
+docker-compose -f docker-compose.dev.yml up
+
+# ✅ Pronto! Acesse:
+# - API Gateway:  http://localhost:3000
+# - Web Admin:    http://localhost:3001
+# - Auth Service: http://localhost:8000
+# - RabbitMQ UI:  http://localhost:15672 (admin/admin)
+```
+
+### Teste rápido
+
+```bash
+# Health check do API Gateway
+curl http://localhost:3000/health
+
+# Registrar novo usuário
+curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "test@example.com",
+    "password": "SecurePass123",
+    "name": "Test User",
+    "role": "user"
+  }'
+
+# Login
+curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "test@example.com",
+    "password": "SecurePass123"
+  }'
+```
+
+---
+
+## 📁 Estrutura do Projeto
+
+```
+microstack/
+├── services/                   # Microserviços Python
+│   ├── auth-service/          # Autenticação e autorização
+│   ├── user-service/          # Gerenciamento de usuários
+│   ├── payment-service/       # Pagamentos
+│   └── shared/                # Código compartilhado
+│       ├── models/            # Pydantic models (gerados)
+│       ├── middleware/
+│       └── utils/
+│
+├── api-gateway/               # Gateway central
+│   ├── src/
+│   │   ├── middleware/       # Auth, rate limiting, logging
+│   │   ├── routes/
+│   │   └── utils/
+│   └── package.json
+│
+├── web-admin/                 # Next.js + tRPC
+│   ├── src/
+│   │   ├── app/              # Next.js App Router
+│   │   ├── server/           # tRPC backend
+│   │   │   └── api/
+│   │   │       └── routers/  # tRPC routers
+│   │   ├── services/         # API clients
+│   │   └── lib/
+│   └── package.json
+│
+├── mobile-app/                # React Native
+│   ├── src/
+│   │   ├── screens/
+│   │   ├── components/
+│   │   ├── services/
+│   │   └── store/
+│   └── package.json
+│
+├── shared/                    # Biblioteca compartilhada
+│   ├── schemas/              # Zod schemas (fonte única)
+│   │   ├── user.schema.ts
+│   │   ├── auth.schema.ts
+│   │   └── payment.schema.ts
+│   ├── types/
+│   └── scripts/
+│       └── generate-pydantic.js  # Gera Pydantic de Zod
+│
+├── infrastructure/            # IaC e configs
+│   ├── docker/
+│   │   ├── docker-compose.dev.yml
+│   │   ├── docker-compose.prod.yml
+│   │   └── Dockerfiles/
+│   └── k8s/                  # Kubernetes manifests
+│
+├── scripts/                   # Scripts de automação
+│   ├── setup.sh
+│   ├── migrate.sh
+│   └── seed.sh
+│
+└── ARCHITECTURE.md           # Documentação arquitetural
+```
+
+---
+
+## 💻 Desenvolvimento
+
+### Rodando Serviços Individualmente
+
+#### Auth Service (Python)
+```bash
+cd services/auth-service
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env
+uvicorn main:app --reload
+```
+
+#### API Gateway (Node.js)
+```bash
+cd api-gateway
+npm install
+cp .env.example .env
+npm run dev
+```
+
+#### Web Admin (Next.js)
+```bash
+cd web-admin
+npm install
+cp .env.example .env
+npm run dev
+```
+
+### Tipagem Compartilhada
+
+Quando modificar schemas em `shared/schemas/`:
+
+```bash
+cd shared
+npm run generate:pydantic  # Gera models Pydantic
+```
+
+Isso sincroniza automaticamente TypeScript ↔ Python.
+
+### Hot Reload
+
+Todos os serviços suportam hot reload:
+- **Python**: uvicorn --reload
+- **Node.js**: tsx watch / nodemon
+- **Next.js**: Turbopack
+
+---
+
+## 🎨 Patterns e Best Practices
+
+### 1. Tipagem Compartilhada
+
+```typescript
+// shared/schemas/user.schema.ts
+export const userSchema = z.object({
+  email: z.string().email(),
+  name: z.string(),
+});
+
+export type User = z.infer<typeof userSchema>;
+```
+
+```python
+# services/shared/models/user.py (gerado automaticamente)
+class User(BaseModel):
+    email: EmailStr
+    name: str
+```
+
+### 2. tRPC como BFF
+
+```typescript
+// web-admin/src/server/api/routers/user.ts
+export const userRouter = createTRPCRouter({
+  getAll: protectedProcedure
+    .input(paginationSchema)
+    .query(async ({ input, ctx }) => {
+      // tRPC age como proxy para microserviço
+      return await userService.getUsers(input);
+    }),
+});
+```
+
+### 3. API Gateway Pattern
+
+```typescript
+// api-gateway valida JWT antes de rotear
+app.use('/api/users', authMiddleware, proxyToUserService);
+app.use('/api/payments', authMiddleware, proxyToPaymentService);
+```
+
+### 4. Repository Pattern
+
+```python
+# services/auth-service/repositories/user_repository.py
+class UserRepository:
+    async def get_by_email(self, email: str) -> Optional[User]:
+        # Lógica de acesso a dados isolada
+```
+
+---
+
+## 🧪 Testes
+
+```bash
+# Testes unitários Python
+cd services/auth-service
+pytest
+
+# Testes E2E com Playwright
+cd web-admin
+npm run test:e2e
+
+# Testes de integração
+cd api-gateway
+npm run test:integration
+```
+
+---
+
+## 🚢 Produção
+
+### Build Docker Images
+
+```bash
+# Build all services
+docker-compose -f infrastructure/docker/docker-compose.prod.yml build
+
+# Push to registry
+docker-compose -f infrastructure/docker/docker-compose.prod.yml push
+```
+
+### Deploy no Kubernetes
+
+```bash
+# Apply manifests
+kubectl apply -f infrastructure/k8s/
+
+# Check status
+kubectl get pods -n microstack
+```
+
+### Variáveis de Ambiente
+
+Configurar secrets no Kubernetes:
+
+```bash
+kubectl create secret generic microstack-secrets \
+  --from-literal=jwt-secret=your-production-secret \
+  --from-literal=db-password=your-db-password
+```
+
+---
+
+## 📊 Monitoramento
+
+### Logs
+
+```bash
+# Ver logs de um serviço
+docker-compose logs -f auth-service
+
+# Logs no Kubernetes
+kubectl logs -f deployment/auth-service -n microstack
+```
+
+### Métricas
+
+- **Prometheus**: http://localhost:9090
+- **Grafana**: http://localhost:3002
+
+### Tracing
+
+- **Jaeger**: http://localhost:16686
+
+---
+
+## 🤝 Contribuindo
+
+1. Fork o projeto
+2. Crie uma branch (`git checkout -b feature/AmazingFeature`)
+3. Commit suas mudanças (`git commit -m 'Add amazing feature'`)
+4. Push para a branch (`git push origin feature/AmazingFeature`)
+5. Abra um Pull Request
+
+---
+
+## 📝 Respostas para suas Perguntas
+
+### ✅ Tipagem compartilhada TypeScript ↔ Python
+
+**Solução implementada**: Zod como fonte única da verdade
+- Schemas definidos em TypeScript (Zod)
+- Script gera Pydantic automaticamente
+- Comando: `npm run generate:pydantic`
+
+### ✅ Comunicação T3 Stack → Python
+
+**Padrão**: tRPC age como BFF (Backend for Frontend)
+- tRPC routers no Next.js fazem chamadas HTTP para API Gateway
+- API Gateway roteia para microserviços Python
+- Tipos compartilhados garantem type-safety
+
+### ✅ Autenticação unificada
+
+**Solução**: JWT com issuer único
+- Auth Service gera JWT
+- API Gateway valida em todas as requisições
+- NextAuth pode usar JWT provider customizado
+- React Native armazena token em SecureStore
+
+### ✅ Estrutura de banco de dados
+
+**Padrão**: Database per Service
+- Cada microserviço tem seu PostgreSQL
+- Compartilham Redis para cache
+- Transações distribuídas via Saga Pattern
+
+### ✅ Docker Compose vs Kubernetes
+
+**Recomendação implementada**:
+- **Desenvolvimento**: Docker Compose (simples, rápido)
+- **Produção**: Kubernetes (escalável, self-healing)
+
+### ✅ Observabilidade
+
+**Stack**: Prometheus + Grafana + Loki
+- Logs estruturados (JSON)
+- Métricas exportadas via /metrics
+- Tracing distribuído com OpenTelemetry
+
+---
+
+## 📚 Documentação Adicional
+
+- [Arquitetura Detalhada](./ARCHITECTURE.md)
+- [Guia de Contribuição](./CONTRIBUTING.md)
+- [Shared Library](./shared/README.md)
+- [API Gateway](./api-gateway/README.md)
+
+---
+
+## 📜 Licença
+
+MIT License - veja [LICENSE](LICENSE) para detalhes.
+
+---
+
+## 🙏 Agradecimentos
+
+Desenvolvido com ❤️ para a comunidade de desenvolvedores.
+
+**Stack**: Python + TypeScript + React Native + Next.js + FastAPI + tRPC + Docker + Kubernetes
+
+---
+
+## 📞 Suporte
+
+- **Issues**: [GitHub Issues](https://github.com/seu-usuario/microstack/issues)
+- **Discord**: [Join our server](https://discord.gg/microstack)
+- **Email**: support@microstack.dev
+
+---
+
+**MicroStack** - Building the future of microservices, one service at a time.

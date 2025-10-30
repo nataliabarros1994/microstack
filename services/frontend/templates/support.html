@@ -1,0 +1,832 @@
+{% extends "base.html" %}
+
+{% block title %}Support - How to get support with Saber Feedback{% endblock %}
+
+{% block content %}
+<!-- Support Header -->
+<section class="support-header py-5 bg-light">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-4">How to get support with Saber Feedback</h1>
+        <div class="support-intro">
+            <p class="lead mb-3">
+                <strong>Want to know how to use Saber Feedback?</strong><br>
+                👉 Go to our <a href="/help" class="text-primary">help center</a>
+            </p>
+            <p class="lead mb-3">
+                <strong>Want to contact us directly?</strong><br>
+                ✉️ <a href="mailto:support@microstack.com" class="text-primary">Send us an email</a>
+            </p>
+            <p class="text-muted">
+                Or use the feedback button to the right of this page →
+            </p>
+            <div class="alert alert-info mt-4">
+                <i class="fas fa-clock me-2"></i>
+                <strong>Normal support hours:</strong> Monday to Friday, 9am - 6pm (Barcelona, Spain GMT+1)
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Getting Started Section -->
+<section class="getting-started-section py-5">
+    <div class="container">
+        <h2 class="section-title mb-4">Getting Started</h2>
+        <p class="lead mb-4">
+            Saber Feedback helps you gather instant feedback from your website, web app or online course using a feedback button.
+            It provides you with an easy way to spot bugs, surface helpful ideas and streamline your ticketing system.
+        </p>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-lightbulb text-warning me-2"></i>
+                            I'm thinking about using Saber Feedback
+                        </h5>
+                        <ul class="list-unstyled mt-3">
+                            <li class="mb-2">
+                                <a href="#why-saber" class="text-decoration-none">
+                                    <i class="fas fa-arrow-right text-primary me-2"></i>
+                                    Why Saber Feedback?
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="#how-it-works" class="text-decoration-none">
+                                    <i class="fas fa-arrow-right text-primary me-2"></i>
+                                    How does Saber Feedback work?
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="#where-to-use" class="text-decoration-none">
+                                    <i class="fas fa-arrow-right text-primary me-2"></i>
+                                    Where can you use Saber Feedback (including real life examples)?
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-rocket text-success me-2"></i>
+                            I want to get started with Saber Feedback
+                        </h5>
+                        <ul class="list-unstyled mt-3">
+                            <li class="mb-2">
+                                <a href="#installation" class="text-decoration-none">
+                                    <i class="fas fa-arrow-right text-primary me-2"></i>
+                                    Installing Saber Feedback
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="#form-builder" class="text-decoration-none">
+                                    <i class="fas fa-arrow-right text-primary me-2"></i>
+                                    Form Builder
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="#button-settings" class="text-decoration-none">
+                                    <i class="fas fa-arrow-right text-primary me-2"></i>
+                                    Feedback Button Settings
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="#integrations" class="text-decoration-none">
+                                    <i class="fas fa-arrow-right text-primary me-2"></i>
+                                    What integrations does Saber Feedback support?
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-box mt-4 p-4 bg-light rounded">
+            <p class="mb-2">
+                <strong>Need more help with this?</strong>
+            </p>
+            <p class="mb-0">
+                💬 <a href="/contact" class="text-primary">Contact us here</a> or use the feedback button to the right of the page →
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Integration & Developer Docs Section -->
+<section class="integration-docs-section py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title mb-4">Integration & Developer Docs</h2>
+        <p class="lead mb-4">Getting started with integrations</p>
+
+        <div class="accordion" id="integrationAccordion">
+            <!-- General Topics -->
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#howItWorks">
+                        <i class="fas fa-cogs me-2"></i>How does Saber Feedback Work?
+                    </button>
+                </h3>
+                <div id="howItWorks" class="accordion-collapse collapse" data-bs-parent="#integrationAccordion">
+                    <div class="accordion-body">
+                        <p>Saber Feedback integrates seamlessly with your website through a simple JavaScript snippet. Once installed, it displays a customizable feedback button that users can click to submit feedback, bug reports, or feature requests.</p>
+                        <p>All feedback is captured with contextual information including screenshots, browser details, and custom data you specify.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#whySaber">
+                        <i class="fas fa-star me-2"></i>Why Saber Feedback?
+                    </button>
+                </h3>
+                <div id="whySaber" class="accordion-collapse collapse" data-bs-parent="#integrationAccordion">
+                    <div class="accordion-body">
+                        <ul>
+                            <li>Quick setup in under 5 minutes</li>
+                            <li>Visual feedback with screenshots</li>
+                            <li>Integrates with your existing tools (Jira, Slack, Trello, etc.)</li>
+                            <li>Customizable to match your brand</li>
+                            <li>No credit card required for 30-day trial</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#whereToUse">
+                        <i class="fas fa-map-marker-alt me-2"></i>Where can you use Saber Feedback?
+                    </button>
+                </h3>
+                <div id="whereToUse" class="accordion-collapse collapse" data-bs-parent="#integrationAccordion">
+                    <div class="accordion-body">
+                        <p>Saber Feedback works on:</p>
+                        <ul>
+                            <li><strong>Websites</strong> - Any HTML/CSS/JavaScript site</li>
+                            <li><strong>Web Applications</strong> - SaaS platforms, dashboards, admin panels</li>
+                            <li><strong>E-learning Platforms</strong> - Moodle, online courses, LMS systems</li>
+                            <li><strong>E-commerce</strong> - Shopify, WooCommerce, custom stores</li>
+                            <li><strong>WordPress</strong> - Via our plugin</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Installation Methods -->
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#standardInstall">
+                        <i class="fas fa-download me-2"></i>Standard Installation
+                    </button>
+                </h3>
+                <div id="standardInstall" class="accordion-collapse collapse" data-bs-parent="#integrationAccordion">
+                    <div class="accordion-body">
+                        <p>Add this code snippet before the closing <code>&lt;/body&gt;</code> tag:</p>
+                        <pre class="bg-dark text-light p-3 rounded"><code>&lt;script&gt;
+  (function() {
+    var script = document.createElement('script');
+    script.src = 'https://cdn.microstack.io/widget.js';
+    script.setAttribute('data-project-id', 'YOUR_PROJECT_ID');
+    document.head.appendChild(script);
+  })();
+&lt;/script&gt;</code></pre>
+                        <p class="mt-3">Replace <code>YOUR_PROJECT_ID</code> with your actual project ID from the dashboard.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#moodleNew">
+                        <i class="fas fa-graduation-cap me-2"></i>Moodle v3.2 or newer
+                    </button>
+                </h3>
+                <div id="moodleNew" class="accordion-collapse collapse" data-bs-parent="#integrationAccordion">
+                    <div class="accordion-body">
+                        <p>For Moodle 3.2+, add the widget code to your theme's footer or use the "Additional HTML" setting in Site Administration.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#moodleOld">
+                        <i class="fas fa-graduation-cap me-2"></i>Moodle v3.1.13 or older
+                    </button>
+                </h3>
+                <div id="moodleOld" class="accordion-collapse collapse" data-bs-parent="#integrationAccordion">
+                    <div class="accordion-body">
+                        <p>For older Moodle versions, you'll need to edit your theme template files directly to add the widget code.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#shopify">
+                        <i class="fab fa-shopify me-2"></i>Shopify
+                    </button>
+                </h3>
+                <div id="shopify" class="accordion-collapse collapse" data-bs-parent="#integrationAccordion">
+                    <div class="accordion-body">
+                        <p>Add the widget to your Shopify store by editing your theme's <code>theme.liquid</code> file in the Theme Editor.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#wordpress">
+                        <i class="fab fa-wordpress me-2"></i>WordPress
+                    </button>
+                </h3>
+                <div id="wordpress" class="accordion-collapse collapse" data-bs-parent="#integrationAccordion">
+                    <div class="accordion-body">
+                        <p>Install our official WordPress plugin from the WordPress.org repository, or add the code to your theme's <code>footer.php</code> file.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Configuration -->
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#screenshots">
+                        <i class="fas fa-camera me-2"></i>Screenshots
+                    </button>
+                </h3>
+                <div id="screenshots" class="accordion-collapse collapse" data-bs-parent="#integrationAccordion">
+                    <div class="accordion-body">
+                        <p>Enable screenshot capture to allow users to highlight issues directly on your site. Screenshots automatically include browser and device information.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#formSettings">
+                        <i class="fas fa-sliders-h me-2"></i>Form Settings
+                    </button>
+                </h3>
+                <div id="formSettings" class="accordion-collapse collapse" data-bs-parent="#integrationAccordion">
+                    <div class="accordion-body">
+                        <p>Customize your feedback form with various field types, required fields, and conditional logic.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#buttonSettings">
+                        <i class="fas fa-toggle-on me-2"></i>Feedback Button Settings
+                    </button>
+                </h3>
+                <div id="buttonSettings" class="accordion-collapse collapse" data-bs-parent="#integrationAccordion">
+                    <div class="accordion-body">
+                        <p>Customize button position, color, text, and visibility. Choose from 13 built-in language translations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#formBuilder">
+                        <i class="fas fa-tools me-2"></i>Form Builder
+                    </button>
+                </h3>
+                <div id="formBuilder" class="accordion-collapse collapse" data-bs-parent="#integrationAccordion">
+                    <div class="accordion-body">
+                        <p>Use our drag-and-drop form builder to create custom feedback forms with 14+ field types.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#dynamicText">
+                        <i class="fas fa-font me-2"></i>Dynamic Text
+                    </button>
+                </h3>
+                <div id="dynamicText" class="accordion-collapse collapse" data-bs-parent="#integrationAccordion">
+                    <div class="accordion-body">
+                        <p>Pass dynamic data from your application into feedback submissions using custom variables.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Third-party Integrations -->
+        <div class="mt-5">
+            <h3 class="mb-3">Third-party Integrations</h3>
+            <div class="row g-3">
+                <div class="col-md-3"><a href="/product/integrations" class="btn btn-outline-primary w-100"><i class="fas fa-envelope me-2"></i>Email</a></div>
+                <div class="col-md-3"><a href="/product/integrations" class="btn btn-outline-primary w-100"><i class="fas fa-ticket-alt me-2"></i>Zendesk</a></div>
+                <div class="col-md-3"><a href="/product/integrations" class="btn btn-outline-primary w-100"><i class="fab fa-jira me-2"></i>Jira</a></div>
+                <div class="col-md-3"><a href="/product/integrations" class="btn btn-outline-primary w-100"><i class="fab fa-slack me-2"></i>Slack</a></div>
+                <div class="col-md-3"><a href="/product/integrations" class="btn btn-outline-primary w-100"><i class="fab fa-trello me-2"></i>Trello</a></div>
+                <div class="col-md-3"><a href="/product/integrations" class="btn btn-outline-primary w-100"><i class="fas fa-check-circle me-2"></i>Asana</a></div>
+                <div class="col-md-3"><a href="/product/integrations" class="btn btn-outline-primary w-100"><i class="fas fa-project-diagram me-2"></i>Redmine</a></div>
+                <div class="col-md-3"><a href="/product/integrations" class="btn btn-outline-primary w-100"><i class="fas fa-mountain me-2"></i>Basecamp</a></div>
+                <div class="col-md-3"><a href="/product/integrations" class="btn btn-outline-primary w-100"><i class="fab fa-github me-2"></i>GitHub</a></div>
+                <div class="col-md-3"><a href="/product/integrations" class="btn btn-outline-primary w-100"><i class="fab fa-bitbucket me-2"></i>Bitbucket</a></div>
+                <div class="col-md-3"><a href="/product/integrations" class="btn btn-outline-primary w-100"><i class="fab fa-gitlab me-2"></i>GitLab</a></div>
+                <div class="col-md-3"><a href="/product/integrations" class="btn btn-outline-primary w-100"><i class="fas fa-magic me-2"></i>Zapier</a></div>
+                <div class="col-md-3"><a href="/product/integrations" class="btn btn-outline-primary w-100"><i class="fas fa-link me-2"></i>Custom Webhook</a></div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <h4>Using Dynamic Text with integrations</h4>
+            <p>Pass custom data from your application to your integrated tools using our dynamic text feature. Perfect for user IDs, session data, and custom metadata.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Run-time Options Section -->
+<section class="runtime-options-section py-5">
+    <div class="container">
+        <h2 class="section-title mb-4">Run-time Options</h2>
+        <p class="lead mb-4">Configure Saber Feedback behavior with JavaScript options</p>
+
+        <div class="accordion" id="runtimeAccordion">
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#overview">
+                        Overview
+                    </button>
+                </h3>
+                <div id="overview" class="accordion-collapse collapse" data-bs-parent="#runtimeAccordion">
+                    <div class="accordion-body">
+                        <p>Run-time options allow you to customize the feedback widget's behavior and appearance dynamically using JavaScript.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#language">
+                        <code>language</code>
+                    </button>
+                </h3>
+                <div id="language" class="accordion-collapse collapse" data-bs-parent="#runtimeAccordion">
+                    <div class="accordion-body">
+                        <p>Set the widget language. Supports: en, es, fr, de, pt, it, sv, cs, hu, tr, ru, nl</p>
+                        <pre class="bg-dark text-light p-3 rounded"><code>SaberFeedback.set_option('language', 'es');</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#position">
+                        <code>position</code>
+                    </button>
+                </h3>
+                <div id="position" class="accordion-collapse collapse" data-bs-parent="#runtimeAccordion">
+                    <div class="accordion-body">
+                        <p>Set button position: 'top-left', 'top-right', 'bottom-left', 'bottom-right'</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#style">
+                        <code>style</code>
+                    </button>
+                </h3>
+                <div id="style" class="accordion-collapse collapse" data-bs-parent="#runtimeAccordion">
+                    <div class="accordion-body">
+                        <p>Choose button style: 'tab', 'button', 'pill'</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#labelText">
+                        <code>label_text</code>
+                    </button>
+                </h3>
+                <div id="labelText" class="accordion-collapse collapse" data-bs-parent="#runtimeAccordion">
+                    <div class="accordion-body">
+                        <p>Customize the button text</p>
+                        <pre class="bg-dark text-light p-3 rounded"><code>SaberFeedback.set_option('label_text', 'Send Feedback');</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#feedbackValues">
+                        <code>feedback_values</code>
+                    </button>
+                </h3>
+                <div id="feedbackValues" class="accordion-collapse collapse" data-bs-parent="#runtimeAccordion">
+                    <div class="accordion-body">
+                        <p>Pre-fill form fields with custom data</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#backgroundColor">
+                        <code>background_colour</code>
+                    </button>
+                </h3>
+                <div id="backgroundColor" class="accordion-collapse collapse" data-bs-parent="#runtimeAccordion">
+                    <div class="accordion-body">
+                        <p>Set button background color (hex code)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#textColor">
+                        <code>text_colour</code>
+                    </button>
+                </h3>
+                <div id="textColor" class="accordion-collapse collapse" data-bs-parent="#runtimeAccordion">
+                    <div class="accordion-body">
+                        <p>Set button text color (hex code)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#showThanks">
+                        <code>show_thanks</code>
+                    </button>
+                </h3>
+                <div id="showThanks" class="accordion-collapse collapse" data-bs-parent="#runtimeAccordion">
+                    <div class="accordion-body">
+                        <p>Show/hide thank you message after submission (boolean)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hideButton">
+                        <code>hide_button</code>
+                    </button>
+                </h3>
+                <div id="hideButton" class="accordion-collapse collapse" data-bs-parent="#runtimeAccordion">
+                    <div class="accordion-body">
+                        <p>Hide the default button and use custom triggers</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#disableEventLog">
+                        <code>disable_event_log</code>
+                    </button>
+                </h3>
+                <div id="disableEventLog" class="accordion-collapse collapse" data-bs-parent="#runtimeAccordion">
+                    <div class="accordion-body">
+                        <p>Disable JavaScript event logging</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#eventLogMaxLength">
+                        <code>event_log_max_length</code>
+                    </button>
+                </h3>
+                <div id="eventLogMaxLength" class="accordion-collapse collapse" data-bs-parent="#runtimeAccordion">
+                    <div class="accordion-body">
+                        <p>Set maximum number of events to log (default: 50)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cookies">
+                        <code>cookies</code>
+                    </button>
+                </h3>
+                <div id="cookies" class="accordion-collapse collapse" data-bs-parent="#runtimeAccordion">
+                    <div class="accordion-body">
+                        <p>Enable/disable cookie usage for tracking (boolean)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#suppressLocalhostWarning">
+                        <code>suppress_localhost_warning</code>
+                    </button>
+                </h3>
+                <div id="suppressLocalhostWarning" class="accordion-collapse collapse" data-bs-parent="#runtimeAccordion">
+                    <div class="accordion-body">
+                        <p>Suppress localhost development warnings</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#displayScreenshotButton">
+                        <code>display_screenshot_button</code>
+                    </button>
+                </h3>
+                <div id="displayScreenshotButton" class="accordion-collapse collapse" data-bs-parent="#runtimeAccordion">
+                    <div class="accordion-body">
+                        <p>Show/hide screenshot capture button (boolean)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Feedback Data & JavaScript APIs -->
+        <div class="mt-5">
+            <h3 class="mb-3">Custom Feedback Data</h3>
+            <p>Pass custom data with each feedback submission:</p>
+            <pre class="bg-dark text-light p-3 rounded"><code>SaberFeedback.set_option('feedback_values', {
+  user_id: '12345',
+  plan_type: 'premium',
+  custom_field: 'custom value'
+});</code></pre>
+        </div>
+
+        <div class="mt-4">
+            <h3 class="mb-3">Javascript Events</h3>
+            <ul>
+                <li><code>on_ready</code> - Triggered when widget is loaded</li>
+                <li><code>on_open</code> - Triggered when feedback form opens</li>
+                <li><code>on_complete</code> - Triggered when feedback is submitted</li>
+                <li><code>on_cancel</code> - Triggered when user cancels</li>
+                <li><code>on_close</code> - Triggered when form closes</li>
+            </ul>
+        </div>
+
+        <div class="mt-4">
+            <h3 class="mb-3">Javascript API</h3>
+            <ul>
+                <li><code>SaberFeedback.open()</code> - Programmatically open feedback form</li>
+                <li><code>SaberFeedback.close()</code> - Programmatically close feedback form</li>
+                <li><code>SaberFeedback.set_options({})</code> - Set multiple options at once</li>
+                <li><code>SaberFeedback.set_option(key, value)</code> - Set a single option</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Technical Troubleshooting Section -->
+<section class="troubleshooting-section py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title mb-4">Technical Troubleshooting</h2>
+
+        <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqGeneral">
+                        <i class="fas fa-question-circle me-2"></i>F.A.Q.
+                    </button>
+                </h3>
+                <div id="faqGeneral" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        <h5>The feedback button doesn't appear</h5>
+                        <p>Check that:</p>
+                        <ul>
+                            <li>The script is loaded correctly (check browser console)</li>
+                            <li>Your project ID is correct</li>
+                            <li>No JavaScript errors are blocking execution</li>
+                            <li>The button isn't hidden by CSS or other elements</li>
+                        </ul>
+
+                        <h5 class="mt-4">Screenshots aren't working</h5>
+                        <p>Screenshot capture requires modern browser support. Ensure you're using a recent version of Chrome, Firefox, Safari, or Edge.</p>
+
+                        <h5 class="mt-4">Feedback isn't being sent</h5>
+                        <p>Check your browser's network tab for failed requests. Ensure your firewall or ad blocker isn't blocking requests to our servers.</p>
+
+                        <h5 class="mt-4">How do I test on localhost?</h5>
+                        <p>Set <code>suppress_localhost_warning: true</code> in your options to test on localhost without warnings.</p>
+
+                        <h5 class="mt-4">Can I use this with a single-page application (SPA)?</h5>
+                        <p>Yes! Saber Feedback works with React, Vue, Angular, and other SPA frameworks. Initialize after your framework is loaded.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 p-4 bg-white rounded border">
+            <h4><i class="fas fa-life-ring me-2 text-primary"></i>Still need help?</h4>
+            <p>Contact our support team:</p>
+            <ul class="list-unstyled">
+                <li><i class="fas fa-envelope me-2"></i>Email: <a href="mailto:support@microstack.com">support@microstack.com</a></li>
+                <li><i class="fas fa-clock me-2"></i>Support hours: Monday-Friday, 9am-6pm GMT+1</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Footer with Essential Information -->
+<section class="support-footer py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h3>Saber Feedback</h3>
+            <p class="text-muted">Copyright 2011 - 2025. Saber Feedback. All rights reserved.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h5>Essential Information</h5>
+                <ul class="list-unstyled">
+                    <li><a href="/security" class="text-decoration-none">Security</a></li>
+                    <li><a href="/privacy" class="text-decoration-none">Privacy policy</a></li>
+                    <li><a href="/gdpr" class="text-decoration-none">GDPR</a></li>
+                    <li><a href="/terms" class="text-decoration-none">Terms & conditions</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4">
+                <h5>Resources & Help</h5>
+                <ul class="list-unstyled">
+                    <li><a href="/help" class="text-decoration-none">Help center</a></li>
+                    <li><a href="/demos" class="text-decoration-none">Demo videos</a></li>
+                    <li><a href="/newsletter" class="text-decoration-none">Newsletter</a></li>
+                    <li><a href="/blog" class="text-decoration-none">Feedback buttons</a></li>
+                    <li><a href="/blog" class="text-decoration-none">Helpful reading</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4">
+                <h5>Company</h5>
+                <ul class="list-unstyled">
+                    <li><a href="/about" class="text-decoration-none">About us</a></li>
+                    <li><a href="/contact" class="text-decoration-none">Contact us</a></li>
+                    <li><a href="/blog" class="text-decoration-none">Blog</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<section class="contact-form-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="contact-form-box bg-white p-5 rounded shadow-sm">
+                    <h2 class="section-title text-center mb-4">Get in Touch</h2>
+                    <p class="text-center text-muted mb-4">Have a question or need help? Send us a message and we'll get back to you as soon as possible.</p>
+
+                    <div id="contactFormMessage" class="alert" style="display: none;"></div>
+
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <label for="contactName" class="form-label">Name *</label>
+                            <input type="text" class="form-control" id="contactName" name="name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="contactEmail" class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="contactEmail" name="email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="contactMessage" class="form-label">Message *</label>
+                            <textarea class="form-control" id="contactMessage" name="message" rows="6" required></textarea>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg px-5" id="submitBtn">
+                                <i class="fas fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.support-header {
+    background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.cta-box {
+    border-left: 4px solid #667eea;
+}
+
+.accordion-button {
+    font-weight: 600;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: #f0f9ff;
+    color: #667eea;
+}
+
+.accordion-button code {
+    background: #f3f4f6;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+pre {
+    overflow-x: auto;
+}
+
+pre code {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.support-footer {
+    background: #f9fafb;
+    border-top: 1px solid #e5e7eb;
+}
+
+.contact-form-section {
+    background: #f8f9fa;
+}
+
+.contact-form-box {
+    max-width: 100%;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const submitBtn = document.getElementById('submitBtn');
+    const messageDiv = document.getElementById('contactFormMessage');
+    const originalBtnText = submitBtn.innerHTML;
+
+    // Disable button and show loading state
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+    messageDiv.style.display = 'none';
+
+    // Get form data
+    const formData = {
+        name: document.getElementById('contactName').value,
+        email: document.getElementById('contactEmail').value,
+        message: document.getElementById('contactMessage').value
+    };
+
+    try {
+        const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+            // Show success message
+            messageDiv.className = 'alert alert-success';
+            messageDiv.textContent = data.message;
+            messageDiv.style.display = 'block';
+
+            // Reset form
+            document.getElementById('contactForm').reset();
+        } else {
+            throw new Error(data.message || 'Failed to send message');
+        }
+    } catch (error) {
+        // Show error message
+        messageDiv.className = 'alert alert-danger';
+        messageDiv.textContent = 'Failed to send message. Please try again or email us directly at support@microstack.com';
+        messageDiv.style.display = 'block';
+    } finally {
+        // Re-enable button
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+    }
+});
+</script>
+{% endblock %}

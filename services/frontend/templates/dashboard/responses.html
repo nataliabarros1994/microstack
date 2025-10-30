@@ -1,0 +1,335 @@
+{% extends "base.html" %}
+
+{% block title %}Responses - MicroStack Dashboard{% endblock %}
+
+{% block content %}
+<!-- Responses Header -->
+<section class="responses-header py-4 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2">
+                        <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Responses</li>
+                    </ol>
+                </nav>
+                <h1 class="mb-2">Survey Responses</h1>
+                <p class="text-muted mb-0">View and analyze all feedback collected from your surveys</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <button class="btn btn-primary" id="exportBtn">
+                    <i class="fas fa-download me-2"></i>Export Data
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Filter Section -->
+<section class="filter-section py-4 bg-white border-bottom">
+    <div class="container">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Survey</label>
+                <select class="form-select" id="surveyFilter">
+                    <option value="">All Surveys</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Date Range</label>
+                <select class="form-select" id="dateFilter">
+                    <option value="all">All Time</option>
+                    <option value="today">Today</option>
+                    <option value="week">Last 7 Days</option>
+                    <option value="month">Last 30 Days</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Status</label>
+                <select class="form-select" id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="new">New</option>
+                    <option value="reviewed">Reviewed</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">&nbsp;</label>
+                <button class="btn btn-secondary w-100" id="applyFilters">
+                    <i class="fas fa-filter me-2"></i>Apply
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Responses List -->
+<section class="responses-list py-5">
+    <div class="container">
+        <!-- Loading State -->
+        <div id="responsesLoading" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="text-muted mt-3">Loading responses...</p>
+        </div>
+
+        <!-- Responses Table -->
+        <div id="responsesTable" style="display: none;">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Survey</th>
+                            <th>Response</th>
+                            <th>Rating</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="responsesBody">
+                        <!-- Responses will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <nav aria-label="Responses pagination">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1">Previous</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- No Responses State -->
+        <div id="noResponses" class="text-center py-5" style="display: none;">
+            <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+            <h4>No responses yet</h4>
+            <p class="text-muted">Your survey responses will appear here once customers start providing feedback.</p>
+            <a href="/dashboard" class="btn btn-primary mt-3">
+                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Response Detail Modal -->
+<div class="modal fade" id="responseModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Response Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="responseDetails">
+                <!-- Response details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="markReviewed">Mark as Reviewed</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.responses-header {
+    border-bottom: 3px solid #667eea;
+}
+
+.filter-section {
+    background: #f8f9fa;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f0f4ff;
+    cursor: pointer;
+}
+
+.badge {
+    padding: 0.5rem 0.75rem;
+    font-weight: 600;
+}
+
+.rating-display {
+    font-size: 1.2rem;
+    color: #fbbf24;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    content: "›";
+}
+
+.breadcrumb-item a {
+    text-decoration: none;
+    color: #667eea;
+}
+
+.breadcrumb-item a:hover {
+    text-decoration: underline;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Sample response data (in production, this would come from the API)
+const sampleResponses = [
+    {
+        id: 1,
+        date: '2025-01-15 14:30',
+        survey: 'Customer Satisfaction Survey',
+        response: 'Great service! Very satisfied with the product.',
+        rating: 5,
+        status: 'new',
+        email: 'customer1@example.com'
+    },
+    {
+        id: 2,
+        date: '2025-01-15 13:20',
+        survey: 'Product Feedback Form',
+        response: 'Good features but could use better documentation.',
+        rating: 4,
+        status: 'new',
+        email: 'customer2@example.com'
+    },
+    {
+        id: 3,
+        date: '2025-01-14 16:45',
+        survey: 'Customer Satisfaction Survey',
+        response: 'Amazing experience! Will definitely recommend.',
+        rating: 5,
+        status: 'reviewed',
+        email: 'customer3@example.com'
+    }
+];
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Check authentication
+    const token = localStorage.getItem('auth_token');
+    if (!token) {
+        window.location.href = '/signin';
+        return;
+    }
+
+    // Load responses
+    loadResponses();
+});
+
+function loadResponses() {
+    const loadingDiv = document.getElementById('responsesLoading');
+    const tableDiv = document.getElementById('responsesTable');
+    const noResponsesDiv = document.getElementById('noResponses');
+
+    setTimeout(() => {
+        loadingDiv.style.display = 'none';
+
+        if (sampleResponses.length === 0) {
+            noResponsesDiv.style.display = 'block';
+        } else {
+            tableDiv.style.display = 'block';
+            renderResponses(sampleResponses);
+        }
+    }, 1000);
+}
+
+function renderResponses(responses) {
+    const tbody = document.getElementById('responsesBody');
+    tbody.innerHTML = responses.map(response => `
+        <tr onclick="viewResponseDetail(${response.id})">
+            <td>${response.date}</td>
+            <td>${response.survey}</td>
+            <td>
+                <div class="text-truncate" style="max-width: 300px;">
+                    ${response.response}
+                </div>
+            </td>
+            <td>
+                <span class="rating-display">
+                    ${'★'.repeat(response.rating)}${'☆'.repeat(5 - response.rating)}
+                </span>
+            </td>
+            <td>
+                <span class="badge ${response.status === 'new' ? 'bg-primary' : 'bg-success'}">
+                    ${response.status === 'new' ? 'New' : 'Reviewed'}
+                </span>
+            </td>
+            <td>
+                <button class="btn btn-sm btn-outline-primary" onclick="event.stopPropagation(); viewResponseDetail(${response.id})">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function viewResponseDetail(responseId) {
+    const response = sampleResponses.find(r => r.id === responseId);
+    if (!response) return;
+
+    const detailsDiv = document.getElementById('responseDetails');
+    detailsDiv.innerHTML = `
+        <div class="mb-3">
+            <h6 class="text-muted">Survey</h6>
+            <p class="fw-bold">${response.survey}</p>
+        </div>
+        <div class="mb-3">
+            <h6 class="text-muted">Date & Time</h6>
+            <p>${response.date}</p>
+        </div>
+        <div class="mb-3">
+            <h6 class="text-muted">Customer Email</h6>
+            <p>${response.email}</p>
+        </div>
+        <div class="mb-3">
+            <h6 class="text-muted">Rating</h6>
+            <p class="rating-display">${'★'.repeat(response.rating)}${'☆'.repeat(5 - response.rating)} (${response.rating}/5)</p>
+        </div>
+        <div class="mb-3">
+            <h6 class="text-muted">Feedback</h6>
+            <p>${response.response}</p>
+        </div>
+        <div class="mb-3">
+            <h6 class="text-muted">Status</h6>
+            <span class="badge ${response.status === 'new' ? 'bg-primary' : 'bg-success'}">
+                ${response.status === 'new' ? 'New' : 'Reviewed'}
+            </span>
+        </div>
+    `;
+
+    const modal = new bootstrap.Modal(document.getElementById('responseModal'));
+    modal.show();
+}
+
+// Export functionality
+document.getElementById('exportBtn').addEventListener('click', function() {
+    alert('Export feature coming soon! You will be able to export responses as CSV or Excel.');
+});
+
+// Apply filters
+document.getElementById('applyFilters').addEventListener('click', function() {
+    const survey = document.getElementById('surveyFilter').value;
+    const date = document.getElementById('dateFilter').value;
+    const status = document.getElementById('statusFilter').value;
+
+    alert(`Applying filters:\nSurvey: ${survey || 'All'}\nDate: ${date}\nStatus: ${status}`);
+});
+
+// Mark as reviewed
+document.getElementById('markReviewed').addEventListener('click', function() {
+    alert('Response marked as reviewed!');
+    bootstrap.Modal.getInstance(document.getElementById('responseModal')).hide();
+});
+</script>
+{% endblock %}

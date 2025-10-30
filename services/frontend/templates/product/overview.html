@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}Product Overview - MicroStack{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="hero-title">Simple and flexible feedback tool that sits on your website</h1>
+                <p class="hero-subtitle">Open lines of communication with your customers so you can solve problems and boost engagement.</p>
+
+                <div class="hero-cta mt-4">
+                    <a href="/trial" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-rocket me-2"></i>Start 30-Day Free Trial
+                    </a>
+                    <a href="#features" class="btn btn-outline-primary btn-lg">
+                        Learn More <i class="fas fa-arrow-down ms-2"></i>
+                    </a>
+                </div>
+
+                <p class="hero-note mt-3 text-muted">
+                    <i class="fas fa-check-circle text-success me-2"></i>No credit card required
+                    <span class="mx-2">•</span>
+                    <i class="fas fa-check-circle text-success me-2"></i>Setup in 5 minutes
+                </p>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-image">
+                    <div class="dashboard-mockup">
+                        <div class="mockup-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="mockup-content">
+                            <i class="fas fa-chart-line fa-5x text-primary"></i>
+                            <p class="mt-3">Collect & Analyze Feedback</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Grid Section -->
+<section id="features" class="features-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Everything you need to collect customer feedback</h2>
+            <p class="section-subtitle">Choose from our powerful features to create the perfect feedback experience</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Feedback Forms Card -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/product/feedback-forms" class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>Feedback Forms</h3>
+                    <p>Get the feedback you need with customizable forms</p>
+                    <div class="feature-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Visual Feedback Card -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/product/visual-feedback" class="feature-card">
+                    <div class="feature-icon visual">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Visual Feedback</h3>
+                    <p>Screenshot bug reports and feedback with one click</p>
+                    <div class="feature-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Triggering Feedback Card -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/product/triggering-feedback" class="feature-card">
+                    <div class="feature-icon trigger">
+                        <i class="fas fa-toggle-on"></i>
+                    </div>
+                    <h3>Triggering Feedback</h3>
+                    <p>Style a button or select your own trigger</p>
+                    <div class="feature-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Collecting Feedback Card -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/product/collecting-feedback" class="feature-card">
+                    <div class="feature-icon collect">
+                        <i class="fas fa-inbox"></i>
+                    </div>
+                    <h3>Collecting Feedback</h3>
+                    <p>Through your dashboard, email, or integrations</p>
+                    <div class="feature-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="benefits-section py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="section-title">Why choose MicroStack?</h2>
+                <div class="benefit-list mt-4">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-bolt text-warning"></i>
+                        </div>
+                        <div>
+                            <h4>Quick Setup</h4>
+                            <p>Get started in less than 5 minutes with our simple integration</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-palette text-info"></i>
+                        </div>
+                        <div>
+                            <h4>Fully Customizable</h4>
+                            <p>Match your brand with custom colors, text, and positioning</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-plug text-success"></i>
+                        </div>
+                        <div>
+                            <h4>Powerful Integrations</h4>
+                            <p>Connect with Jira, Slack, Trello, and 20+ other tools</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-shield-alt text-danger"></i>
+                        </div>
+                        <div>
+                            <h4>Enterprise Security</h4>
+                            <p>Bank-level encryption and GDPR compliance built-in</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>10,000+</h3>
+                        <p>Active Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>2M+</h3>
+                        <p>Feedback Collected</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>99.9%</h3>
+                        <p>Uptime</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>24/7</h3>
+                        <p>Support</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5">
+    <div class="container text-center">
+        <h2 class="mb-4">Ready to start collecting feedback?</h2>
+        <p class="lead mb-4">Join thousands of companies using MicroStack to improve their products</p>
+        <div>
+            <a href="/trial" class="btn btn-primary btn-lg me-3">
+                <i class="fas fa-rocket me-2"></i>Start Free Trial
+            </a>
+            <a href="/product/customers" class="btn btn-outline-primary btn-lg">
+                See Customer Stories <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

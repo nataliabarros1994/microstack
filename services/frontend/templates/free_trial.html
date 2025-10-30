@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+
+{% block title %}Start Your Free Trial - MicroStack{% endblock %}
+
+{% block content %}
+<section class="free-trial-section">
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-md-7 col-lg-6">
+                <div class="trial-card bg-white p-5 rounded shadow-lg">
+                    <!-- Header -->
+                    <div class="text-center mb-4">
+                        <h1 class="brand-title mb-2">MicroStack</h1>
+                        <h2 class="trial-headline">Start your 30-day free trial</h2>
+                        <p class="text-muted">No credit card required. Cancel anytime.</p>
+                    </div>
+
+                    <!-- Alert Message -->
+                    <div id="trialMessage" class="alert" style="display: none;"></div>
+
+                    <!-- Free Trial Form -->
+                    <form id="trialForm">
+                        <div class="mb-3">
+                            <label for="trialEmail" class="form-label">Email Address *</label>
+                            <input
+                                type="email"
+                                class="form-control form-control-lg"
+                                id="trialEmail"
+                                name="email"
+                                placeholder="you@example.com"
+                                required
+                            >
+                            <div class="form-text">We'll never share your email with anyone else.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="trialPassword" class="form-label">Password *</label>
+                            <input
+                                type="password"
+                                class="form-control form-control-lg"
+                                id="trialPassword"
+                                name="password"
+                                placeholder="At least 8 characters"
+                                minlength="8"
+                                required
+                            >
+                            <div class="form-text">At least 8 characters long</div>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input
+                                type="checkbox"
+                                class="form-check-input"
+                                id="agreeTerms"
+                                required
+                            >
+                            <label class="form-check-label" for="agreeTerms">
+                                I agree to the <a href="/terms" class="text-primary">Terms & Conditions</a> and <a href="/privacy" class="text-primary">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <div class="mb-4 form-check">
+                            <input
+                                type="checkbox"
+                                class="form-check-input"
+                                id="newsletter"
+                            >
+                            <label class="form-check-label" for="newsletter">
+                                Receive Saber Feedback newsletter with product updates and tips
+                            </label>
+                        </div>
+
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg" id="trialBtn">
+                                <i class="fas fa-rocket me-2"></i>Start my free trial
+                            </button>
+                        </div>
+
+                        <!-- Features List -->
+                        <div class="trial-features mt-4 p-3 bg-light rounded">
+                            <h6 class="fw-bold mb-3">What you'll get:</h6>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Full access to all features
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Unlimited feedback forms
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Screenshots & visual feedback
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Third-party integrations
+                                </li>
+                                <li class="mb-0">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    No credit card required
+                                </li>
+                            </ul>
+                        </div>
+                    </form>
+
+                    <!-- Divider -->
+                    <hr class="my-4">
+
+                    <!-- Sign In Link -->
+                    <div class="text-center">
+                        <p class="mb-0 text-muted">
+                            Already have an account?
+                            <a href="/signin" class="text-primary fw-bold text-decoration-none">
+                                Sign in
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="text-center mt-4">
+                    <p class="text-white-50 small">
+                        <i class="fas fa-lock me-1"></i>
+                        Your information is secure and encrypted
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.free-trial-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+.trial-card {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.brand-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #667eea;
+}
+
+.trial-headline {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.form-control-lg {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+}
+
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: #667eea;
+    border-color: #667eea;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 1.125rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.trial-features {
+    border: 2px solid #e5e7eb;
+}
+
+.trial-features h6 {
+    color: #1e293b;
+    font-size: 1rem;
+}
+
+.trial-features li {
+    font-size: 0.95rem;
+    color: #475569;
+}
+
+@media (max-width: 768px) {
+    .free-trial-section {
+        padding: 1rem;
+    }
+
+    .trial-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .trial-headline {
+        font-size: 1.5rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('trialForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const submitBtn = document.getElementById('trialBtn');
+    const messageDiv = document.getElementById('trialMessage');
+    const originalBtnText = submitBtn.innerHTML;
+
+    // Check if terms are agreed
+    if (!document.getElementById('agreeTerms').checked) {
+        messageDiv.className = 'alert alert-warning';
+        messageDiv.textContent = 'Please agree to the Terms & Conditions and Privacy Policy to continue.';
+        messageDiv.style.display = 'block';
+        return;
+    }
+
+    // Disable button and show loading state
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating your account...';
+    messageDiv.style.display = 'none';
+
+    // Get form data
+    const formData = {
+        email: document.getElementById('trialEmail').value,
+        password: document.getElementById('trialPassword').value,
+        newsletter: document.getElementById('newsletter').checked
+    };
+
+    try {
+        // Call auth-service signup endpoint
+        const response = await fetch('http://localhost:8001/signup', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.access_token) {
+            // Store token in localStorage
+            localStorage.setItem('auth_token', data.access_token);
+            localStorage.setItem('user_data', JSON.stringify(data.user));
+
+            // Send registration completion to trigger welcome email
+            try {
+                // Extract user name from email (before @) or use email as fallback
+                const userName = formData.email.split('@')[0];
+
+                await fetch('/api/registration/complete', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user_name: userName,
+                        user_email: formData.email
+                    })
+                });
+            } catch (emailError) {
+                console.error('Failed to send registration email:', emailError);
+                // Don't block registration flow if email fails
+            }
+
+            // Show success message
+            messageDiv.className = 'alert alert-success';
+            messageDiv.innerHTML = '<strong>Success!</strong> Your free trial account has been created. Redirecting to dashboard...';
+            messageDiv.style.display = 'block';
+
+            // Redirect to success page
+            setTimeout(() => {
+                window.location.href = '/success';
+            }, 1500);
+        } else {
+            throw new Error(data.detail || 'Failed to create account');
+        }
+
+    } catch (error) {
+        // Show error message
+        messageDiv.className = 'alert alert-danger';
+        messageDiv.textContent = error.message || 'Failed to create account. Please try again or contact support.';
+        messageDiv.style.display = 'block';
+
+        // Re-enable button
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+    }
+});
+
+// Password strength indicator (optional enhancement)
+document.getElementById('trialPassword').addEventListener('input', function(e) {
+    const password = e.target.value;
+    const formText = e.target.nextElementSibling;
+
+    if (password.length === 0) {
+        formText.textContent = 'At least 8 characters long';
+        formText.className = 'form-text';
+    } else if (password.length < 8) {
+        formText.textContent = 'Password is too short';
+        formText.className = 'form-text text-danger';
+    } else if (password.length >= 8 && password.length < 12) {
+        formText.textContent = 'Password strength: Good';
+        formText.className = 'form-text text-warning';
+    } else {
+        formText.textContent = 'Password strength: Strong';
+        formText.className = 'form-text text-success';
+    }
+});
+</script>
+{% endblock %}
